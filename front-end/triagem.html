@@ -1,542 +1,334 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Triagem | Sistema Sentinela</title>
-
     <link rel="stylesheet" href="css/style.css">
-
 </head>
 
 <body>
-
 <div class="container">
 
     <div class="topo">
-
         <div>
-
             <h2>🩺 Triagem Hospitalar</h2>
-
             <p class="subtitulo">
                 Classificação e encaminhamento dos pacientes.
             </p>
-
         </div>
 
         <div class="acoes">
-
-            <button
-                class="btn-tv"
-                type="button"
-                onclick="window.open('tv.html', '_blank')"
-            >
+            <button class="btn-tv" type="button"
+                onclick="window.open('tv.html', '_blank')">
                 📺 Abrir TV
             </button>
 
-            <a
-                href="index.html"
-                class="btn btn-secundario"
-            >
+            <a href="index.html" class="btn btn-secundario">
                 Sair
             </a>
-
         </div>
-
     </div>
 
-
     <hr>
-
 
     <section class="fila-box">
-
         <div class="fila-header">
+            <h3>Pacientes aguardando triagem</h3>
 
-            <h3>
-                Pacientes aguardando triagem
-            </h3>
-
-            <button
-                class="btn-secundario"
-                id="btnAtualizar"
-                type="button"
-                onclick="carregarPacientes()"
-            >
+            <button class="btn-secundario" id="btnAtualizar"
+                type="button" onclick="carregarPacientes()">
                 🔄 Atualizar
             </button>
-
         </div>
 
-        <div id="fila">
-            Carregando...
-        </div>
-
+        <div id="fila">Carregando...</div>
     </section>
-
 
     <hr>
 
+    <h3>Nova triagem</h3>
 
-    <h3>
-        Nova triagem
-    </h3>
-
-
-    <div
-        id="pacienteSelecionado"
-        class="paciente-selecionado"
-    >
+    <div id="pacienteSelecionado" class="paciente-selecionado">
         Nenhum paciente selecionado.
     </div>
 
-
     <div class="form-triagem">
-
         <div class="form-grid">
 
             <div class="campo">
-
-                <label>
-                    Paciente
-                </label>
-
-                <input
-                    id="nome"
-                    readonly
-                    placeholder="Selecione um paciente"
-                >
-
+                <label for="nome">Paciente</label>
+                <input id="nome" readonly
+                    placeholder="Selecione um paciente">
             </div>
 
-
             <div class="campo">
-
-                <label>
-                    CPF
-                </label>
-
-                <input
-                    id="cpf"
-                    readonly
-                    placeholder="CPF"
-                >
-
+                <label for="cpf">CPF</label>
+                <input id="cpf" readonly placeholder="CPF">
             </div>
 
-
             <div class="campo">
-
-                <label for="sintoma">
-                    Sintoma principal
-                </label>
+                <label for="sintoma">Sintoma principal</label>
 
                 <select id="sintoma">
-
-                    <option value="">
-                        Selecione
-                    </option>
-
-                    <option value="dor">
-                        Dor
-                    </option>
-
-                    <option value="febre">
-                        Febre
-                    </option>
-
-                    <option value="vomito">
-                        Vômito
-                    </option>
-
-                    <option value="diarreia">
-                        Diarreia
-                    </option>
-
-                    <option value="falta_ar_moderada">
-                        Falta de ar moderada
-                    </option>
-
-                    <option value="falta_ar_grave">
-                        Falta de ar grave
-                    </option>
-
-                    <option value="infarto">
-                        Infarto
-                    </option>
-
-                    <option value="avc">
-                        AVC
-                    </option>
-
-                    <option value="convulsao">
-                        Convulsão
-                    </option>
-
-                    <option value="hemorragia">
-                        Hemorragia
-                    </option>
-
-                    <option value="outro">
-                        Outro
-                    </option>
-
+                    <option value="">Selecione</option>
+                    <option value="dor">Dor</option>
+                    <option value="febre">Febre</option>
+                    <option value="vomito">Vômito</option>
+                    <option value="diarreia">Diarreia</option>
+                    <option value="falta_ar_moderada">Falta de ar moderada</option>
+                    <option value="falta_ar_grave">Falta de ar grave</option>
+                    <option value="infarto">Suspeita de infarto</option>
+                    <option value="avc">Suspeita de AVC</option>
+                    <option value="convulsao">Convulsão</option>
+                    <option value="hemorragia">Hemorragia</option>
+                    <option value="outro">Outro</option>
                 </select>
-
             </div>
-
 
             <div class="campo">
-
-                <label for="temperatura">
-                    Temperatura
-                </label>
-
-                <input
-                    type="number"
-                    id="temperatura"
-                    step="0.1"
-                    min="1"
-                    placeholder="Ex.: 36.5"
-                >
-
+                <label for="temperatura">Temperatura (°C)</label>
+                <input type="number" id="temperatura"
+                    step="0.1" min="1" max="50"
+                    placeholder="Ex.: 36.5">
             </div>
-
 
             <div class="campo">
-
-                <label for="alergia">
-                    Alergia
-                </label>
-
-                <input
-                    type="text"
-                    id="alergia"
-                    placeholder="Informe se houver"
-                >
-
+                <label for="alergia">Alergia</label>
+                <input type="text" id="alergia"
+                    placeholder="Informe se houver">
             </div>
-
 
             <div class="campo campo-full">
-
-                <label for="observacao">
-                    Observações
-                </label>
-
-                <textarea
-                    id="observacao"
-                    placeholder="Informações importantes..."
-                ></textarea>
-
+                <label for="observacao">Observações</label>
+                <textarea id="observacao"
+                    placeholder="Informações importantes..."></textarea>
             </div>
 
         </div>
 
-
         <div class="risco-preview">
-
-            O risco será definido pelo sistema de acordo
-            com os dados da triagem.
-
+            A classificação demonstrativa será registrada pelo sistema.
+            A avaliação deve ser realizada e validada por profissional habilitado.
         </div>
-
 
         <div style="margin-top:20px;text-align:right">
-
-            <button
-                class="btn-principal"
-                id="btnSalvar"
-                type="button"
-                onclick="salvarTriagem()"
-            >
+            <button class="btn-principal" id="btnSalvar"
+                type="button" onclick="salvarTriagem()">
                 🩺 Salvar triagem
             </button>
-
         </div>
 
-
         <div id="mensagem"></div>
-
     </div>
-
 </div>
 
-
 <script>
-
-const API_URL =
-    "https://projeto-sentinela-1-792p.onrender.com";
+const API_URL = "https://projeto-sentinela-1-792p.onrender.com";
 
 let pacienteSelecionado = null;
 
-
-/* =========================================================
-   CARREGAR PACIENTES
-   ========================================================= */
-
 async function carregarPacientes() {
-
-    const fila =
-        document.getElementById("fila");
-
-    const botao =
-        document.getElementById("btnAtualizar");
-
+    const fila = document.getElementById("fila");
+    const botao = document.getElementById("btnAtualizar");
 
     botao.disabled = true;
-
-    fila.innerHTML =
-        "🔄 Atualizando fila...";
-
+    fila.textContent = "🔄 Atualizando fila...";
 
     try {
-
-        const resposta =
-            await fetch(
-                `${API_URL}/pacientes/triagem`,
-                {
-                    cache: "no-cache",
-                    headers: {
-                        "Accept":
-                            "application/json"
-                    }
-                }
-            );
-
+        const resposta = await fetch(
+            `${API_URL}/pacientes/triagem`,
+            { cache: "no-store" }
+        );
 
         if (!resposta.ok) {
-
-            throw new Error(
-                `Erro HTTP ${resposta.status}`
-            );
-
+            throw new Error(`Erro HTTP ${resposta.status}`);
         }
 
-
-        const pacientes =
-            await resposta.json();
-
+        const pacientes = await resposta.json();
 
         if (!Array.isArray(pacientes)) {
-
-            throw new Error(
-                "A API retornou dados inválidos."
-            );
-
+            throw new Error("Dados inválidos recebidos da API.");
         }
-
-
-        if (!pacientes.length) {
-
-            fila.innerHTML = `
-                <div class="vazia">
-                    🟢 Nenhum paciente aguardando triagem.
-                </div>
-            `;
-
-            return;
-
-        }
-
 
         fila.innerHTML = "";
 
+        if (pacientes.length === 0) {
+            fila.innerHTML = `
+                <div class="vazia">
+                    🟢 Nenhum paciente aguardando triagem.
+                </div>`;
+            return;
+        }
 
-        pacientes.forEach(
-            paciente => {
+        pacientes.forEach(paciente => {
+            const card = document.createElement("div");
+            card.className = "paciente-fila";
 
-                const card =
-                    document.createElement("div");
+            const info = document.createElement("div");
+            info.className = "paciente-info";
 
-                card.className =
-                    "paciente-fila";
+            const nome = document.createElement("strong");
+            nome.textContent = paciente.nome || "Sem nome";
 
+            const detalhes = document.createElement("span");
+            detalhes.textContent =
+                `CPF: ${paciente.cpf || "Não informado"} • ${paciente.tipo || "Particular"}`;
 
-                const info =
-                    document.createElement("div");
+            info.append(nome, detalhes);
 
-                info.className =
-                    "paciente-info";
+            const botao = document.createElement("button");
+            botao.className = "btn-principal";
+            botao.type = "button";
+            botao.textContent = "Selecionar";
+            botao.onclick = () => selecionarPaciente(paciente);
 
-
-                const nome =
-                    document.createElement("strong");
-
-                nome.textContent =
-                    paciente.nome ||
-                    "Sem nome";
-
-
-                const detalhes =
-                    document.createElement("span");
-
-                detalhes.textContent =
-                    `CPF: ${paciente.cpf || "Não informado"} • ` +
-                    `${paciente.tipo || "Particular"}`;
-
-
-                info.appendChild(nome);
-
-                info.appendChild(detalhes);
-
-
-                const botao =
-                    document.createElement("button");
-
-                botao.className =
-                    "btn-principal";
-
-                botao.textContent =
-                    "Selecionar";
-
-                botao.type =
-                    "button";
-
-
-                botao.onclick =
-                    () => selecionarPaciente(paciente);
-
-
-                card.appendChild(info);
-
-                card.appendChild(botao);
-
-                fila.appendChild(card);
-
-            }
-        );
-
+            card.append(info, botao);
+            fila.appendChild(card);
+        });
 
     } catch (erro) {
-
-        console.error(
-            erro
-        );
+        console.error(erro);
 
         fila.innerHTML = `
             <div class="mensagem-erro">
-                ❌ Não foi possível carregar a fila.
-                <br><br>
+                Não foi possível carregar a fila.<br>
                 ${escapeHTML(erro.message)}
-            </div>
-        `;
-
+            </div>`;
     } finally {
-
         botao.disabled = false;
-
     }
-
 }
-
-
-/* =========================================================
-   SELECIONAR
-   ========================================================= */
 
 function selecionarPaciente(paciente) {
+    pacienteSelecionado = paciente;
 
-    pacienteSelecionado =
-        paciente;
+    document.getElementById("nome").value = paciente.nome || "";
+    document.getElementById("cpf").value = paciente.cpf || "";
 
+    const selecionado = document.getElementById("pacienteSelecionado");
+    selecionado.textContent = "";
 
-    document.getElementById(
-        "nome"
-    ).value =
-        paciente.nome || "";
+    const titulo = document.createElement("strong");
+    titulo.textContent = "Paciente selecionado: ";
 
+    const nome = document.createElement("span");
+    nome.textContent = paciente.nome || "";
 
-    document.getElementById(
-        "cpf"
-    ).value =
-        paciente.cpf || "";
+    const detalhes = document.createElement("small");
+    detalhes.textContent =
+        `CPF: ${paciente.cpf || "Não informado"} • Tipo: ${paciente.tipo || "Particular"}`;
 
-
-    document.getElementById(
-        "pacienteSelecionado"
-    ).innerHTML = `
-
-        <strong>
-            Paciente selecionado:
-        </strong>
-
-        ${escapeHTML(
-            paciente.nome || ""
-        )}
-
-        <br>
-
-        <small>
-            CPF:
-            ${escapeHTML(
-                paciente.cpf || "Não informado"
-            )}
-
-            • Tipo:
-            ${escapeHTML(
-                paciente.tipo || "Particular"
-            )}
-        </small>
-
-    `;
-
+    selecionado.append(titulo, nome, document.createElement("br"), detalhes);
 
     limparMensagem();
-
 }
 
-
-/* =========================================================
-   SALVAR TRIAGEM
-   ========================================================= */
-
 async function salvarTriagem() {
-
     if (!pacienteSelecionado) {
-
-        mostrarMensagem(
-            "Selecione um paciente primeiro.",
-            "erro"
-        );
-
+        mostrarMensagem("Selecione um paciente primeiro.", "erro");
         return;
-
     }
 
-
-    const sintoma =
-        document
-            .getElementById("sintoma")
-            .value
-            .trim();
-
-    const temperatura =
-        document
-            .getElementById("temperatura")
-            .value;
-
-    const alergia =
-        document
-            .getElementById("alergia")
-            .value
-            .trim();
-
-    const observacao =
-        document
-            .getElementById("observacao")
-            .value
-            .trim();
-
+    const sintoma = document.getElementById("sintoma").value.trim();
+    const temperaturaTexto = document.getElementById("temperatura").value;
+    const temperatura = Number(temperaturaTexto);
+    const alergia = document.getElementById("alergia").value.trim();
+    const observacao = document.getElementById("observacao").value.trim();
 
     if (!sintoma) {
+        mostrarMensagem("Selecione o sintoma principal.", "erro");
+        return;
+    }
+
+    if (!temperaturaTexto || !Number.isFinite(temperatura) ||
+        temperatura < 1 || temperatura > 50) {
+        mostrarMensagem("Informe uma temperatura válida.", "erro");
+        return;
+    }
+
+    const botao = document.getElementById("btnSalvar");
+    botao.disabled = true;
+    botao.textContent = "⏳ Salvando...";
+
+    try {
+        const resposta = await fetch(`${API_URL}/triagem`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                pacienteId: pacienteSelecionado.id,
+                nome: pacienteSelecionado.nome,
+                cpf: pacienteSelecionado.cpf || "",
+                sintoma,
+                temperatura,
+                alergia,
+                observacao
+            })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(dados.erro || `Erro HTTP ${resposta.status}`);
+        }
 
         mostrarMensagem(
+            "✅ Triagem registrada com sucesso!",
+            "sucesso"
+        );
+
+        pacienteSelecionado = null;
+
+        document.getElementById("nome").value = "";
+        document.getElementById("cpf").value = "";
+        document.getElementById("sintoma").value = "";
+        document.getElementById("temperatura").value = "";
+        document.getElementById("alergia").value = "";
+        document.getElementById("observacao").value = "";
+
+        document.getElementById("pacienteSelecionado").textContent =
+            "Nenhum paciente selecionado.";
+
+        await carregarPacientes();
+
+    } catch (erro) {
+        console.error("Erro ao salvar triagem:", erro);
+        mostrarMensagem("❌ " + erro.message, "erro");
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "🩺 Salvar triagem";
+    }
+}
+
+function escapeHTML(valor) {
+    return String(valor).replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[caractere]);
+}
+
+function mostrarMensagem(texto, tipo) {
+    const mensagem = document.getElementById("mensagem");
+    mensagem.textContent = texto;
+    mensagem.className = tipo;
+    mensagem.style.display = "block";
+}
+
+function limparMensagem() {
+    const mensagem = document.getElementById("mensagem");
+    mensagem.textContent = "";
+    mensagem.style.display = "none";
+}
+
+carregarPacientes();
+</script>
+
+</body>
+</html>
