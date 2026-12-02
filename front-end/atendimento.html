@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -14,23 +15,75 @@
 
     <link rel="stylesheet" href="css/style.css">
 
+    <style>
+        /* IDENTIDADE VISUAL SENTINELA */
+
+        .topo-identidade {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo-sentinela {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+
+            filter: drop-shadow(
+                0 5px 12px rgba(0, 0, 0, 0.25)
+            );
+        }
+
+        @media (max-width: 480px) {
+
+            .topo-identidade {
+                gap: 12px;
+            }
+
+            .logo-sentinela {
+                width: 65px;
+                height: 65px;
+            }
+
+        }
+    </style>
+
 </head>
 
 <body>
 
 <div class="container">
 
-    <div class="topo">
+    <!-- TOPO COM LOGO -->
+<div class="topo">
+
+    <div class="topo-identidade">
+
+        <img
+            src="img/logo-sentinela.webp.png"
+            alt="Logo Sistema Sentinela"
+            class="logo-sentinela"
+        >
 
         <div>
 
-            <h2>🧑‍⚕️ Cadastro de Paciente</h2>
+            <h2>Cadastro de Paciente</h2>
 
             <p class="subtitulo">
                 Cadastre o paciente para iniciar o fluxo hospitalar.
             </p>
 
         </div>
+
+    </div>
+
+    <div class="acoes">
+        <a href="index.html" class="btn btn-secundario">
+            Sair
+        </a>
+    </div>
+
+</div>
 
         <div class="acoes">
 
@@ -46,6 +99,8 @@
     </div>
 
     <hr>
+
+    <!-- FORMULÁRIO -->
 
     <div class="form-grid">
 
@@ -360,8 +415,6 @@ function mostrarMensagem(
         "block";
 
 }
-
 </script>
-
 </body>
 </html>
