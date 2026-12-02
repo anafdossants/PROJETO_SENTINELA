@@ -185,38 +185,48 @@ button:disabled {
 /* =========================================================
    TOPO
    ========================================================= */
-<div class="topo">
+/* =========================================================
+   TOPO E IDENTIDADE VISUAL
+   ========================================================= */
 
-    <div class="topo-identidade">
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
 
-        <img
-            src="img/logo-sentinela.webp"
-            alt="Logo Sistema Sentinela"
-            class="logo-sentinela"
-        >
+.topo-identidade {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
 
-        <div>
-            <h2>Cadastro de Paciente</h2>
+.logo-sentinela {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,.25));
+}
 
-            <p class="subtitulo">
-                Cadastre o paciente para iniciar o fluxo hospitalar.
-            </p>
-        </div>
+.topo-identidade h2 {
+    margin: 0 0 7px;
+    color: white;
+}
 
-    </div>
+.subtitulo {
+    color: var(--texto-suave);
+    margin: 0;
+}
 
-    <div class="acoes">
-
-        <a
-            href="index.html"
-            class="btn btn-secundario"
-        >
-            Sair
-        </a>
-
-    </div>
-
-</div>
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
 
 /* =========================================================
    TÍTULOS
@@ -1310,15 +1320,12 @@ label {
     );
 
     color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255,255,255,.16);
     border-left: 4px solid #D35B5B;
 
-    box-shadow: 0 8px 20px rgba(63, 7, 7, 0.30);
+    box-shadow: 0 8px 20px rgba(63,7,7,.30);
 
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+    transition: all .2s ease;
 }
 
 .btn-alta:hover {
@@ -1331,5 +1338,5 @@ label {
     color: #FFFFFF;
     transform: translateY(-3px);
 
-    box-shadow: 0 12px 25px rgba(63, 7, 7, 0.40);
+    box-shadow: 0 12px 25px rgba(63,7,7,.40);
 }
