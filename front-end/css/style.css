@@ -185,35 +185,38 @@ button:disabled {
 /* =========================================================
    TOPO
    ========================================================= */
+<div class="topo">
 
-.topo {
-    display: flex;
+    <div class="topo-identidade">
 
-    align-items: center;
-    justify-content: space-between;
+        <img
+            src="img/logo-sentinela.webp"
+            alt="Logo Sistema Sentinela"
+            class="logo-sentinela"
+        >
 
-    gap: 20px;
+        <div>
+            <h2>Cadastro de Paciente</h2>
 
-    margin-bottom: 20px;
-}
+            <p class="subtitulo">
+                Cadastre o paciente para iniciar o fluxo hospitalar.
+            </p>
+        </div>
 
-.topo h1,
-.topo h2,
-.topo h3 {
-    margin: 0;
+    </div>
 
-    color: white;
-}
+    <div class="acoes">
 
-.topo p,
-.subtitulo {
-    margin: 7px 0 0;
+        <a
+            href="index.html"
+            class="btn btn-secundario"
+        >
+            Sair
+        </a>
 
-    color: var(--texto-suave);
+    </div>
 
-    line-height: 1.5;
-}
-
+</div>
 
 /* =========================================================
    TÍTULOS
