@@ -1276,7 +1276,14 @@ label {
             calc(100vh - 24px);
     }
 }
+.topo-identidade {
+    gap: 12px;
+}
 
+.logo-sentinela {
+    width: 60px;
+    height: 60px;
+}
 
 /* =========================================================
    IMPRESSÃO
