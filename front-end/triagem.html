@@ -1,20 +1,16 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Triagem | Sistema Sentinela</title>
-
     <link rel="stylesheet" href="css/style.css">
 
     <style>
         /* =====================================================
            MODAL DA TV
         ===================================================== */
-
         .tv-modal {
             display: none;
             position: fixed;
@@ -78,6 +74,40 @@
             background: #f5f6f8;
         }
 
+        /* =====================================================
+           BOTÃO DE CHAMADA NA TV
+        ===================================================== */
+        .btn-chamar-tv {
+            background: #680E0E;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .btn-chamar-tv:hover {
+            background: #861818;
+            transform: translateY(-1px);
+        }
+
+        .btn-chamar-tv:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .acoes-triagem {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
         @media (max-width: 600px) {
             .tv-modal {
                 padding: 5px;
@@ -92,6 +122,15 @@
             .tv-modal-topo {
                 padding: 8px;
             }
+
+            .acoes-triagem {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .acoes-triagem button {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -103,19 +142,15 @@
     <!-- =====================================================
          TOPO
     ===================================================== -->
-
     <div class="topo">
-
         <div>
             <h2>🩺 Triagem Hospitalar</h2>
-
             <p class="subtitulo">
                 Classificação e encaminhamento dos pacientes.
             </p>
         </div>
 
         <div class="acoes">
-
             <button
                 class="btn-tv"
                 type="button"
@@ -127,9 +162,7 @@
             <a href="index.html" class="btn btn-secundario">
                 Sair
             </a>
-
         </div>
-
     </div>
 
     <hr>
@@ -137,11 +170,8 @@
     <!-- =====================================================
          FILA DE PACIENTES
     ===================================================== -->
-
     <section class="fila-box">
-
         <div class="fila-header">
-
             <h3>Pacientes aguardando triagem</h3>
 
             <button
@@ -152,7 +182,6 @@
             >
                 🔄 Atualizar
             </button>
-
         </div>
 
         <div id="fila">
@@ -160,7 +189,6 @@
                 🔄 Carregando pacientes...
             </div>
         </div>
-
     </section>
 
     <hr>
@@ -168,7 +196,6 @@
     <!-- =====================================================
          NOVA TRIAGEM
     ===================================================== -->
-
     <h3>Nova triagem</h3>
 
     <div
@@ -179,39 +206,29 @@
     </div>
 
     <div class="form-triagem">
-
         <div class="form-grid">
 
             <div class="campo">
-
                 <label for="nome">Paciente</label>
-
                 <input
                     id="nome"
                     readonly
                     placeholder="Selecione um paciente"
                 >
-
             </div>
 
             <div class="campo">
-
                 <label for="cpf">CPF</label>
-
                 <input
                     id="cpf"
                     readonly
                     placeholder="CPF"
                 >
-
             </div>
 
             <div class="campo">
-
                 <label for="sintoma">Sintoma principal</label>
-
                 <select id="sintoma">
-
                     <option value="">Selecione</option>
                     <option value="dor">Dor</option>
                     <option value="febre">Febre</option>
@@ -224,15 +241,11 @@
                     <option value="convulsao">Convulsão</option>
                     <option value="hemorragia">Hemorragia</option>
                     <option value="outro">Outro</option>
-
                 </select>
-
             </div>
 
             <div class="campo">
-
                 <label for="temperatura">Temperatura (°C)</label>
-
                 <input
                     type="number"
                     id="temperatura"
@@ -241,17 +254,11 @@
                     max="50"
                     placeholder="Ex.: 36.5"
                 >
-
             </div>
 
-            <!-- =====================================================
-                 ALERGIA
-            ===================================================== -->
-
+            <!-- ALERGIA -->
             <div class="campo">
-
                 <label for="temAlergia">Possui alergia?</label>
-
                 <select
                     id="temAlergia"
                     onchange="mostrarCampoAlergia()"
@@ -260,7 +267,6 @@
                     <option value="Não">Não</option>
                     <option value="Sim">Sim</option>
                 </select>
-
             </div>
 
             <div
@@ -268,26 +274,20 @@
                 id="campoQualAlergia"
                 style="display: none;"
             >
-
                 <label for="alergia">Qual alergia?</label>
-
                 <input
                     type="text"
                     id="alergia"
                     placeholder="Informe qual é a alergia"
                 >
-
             </div>
 
             <div class="campo campo-full">
-
                 <label for="observacao">Observações</label>
-
                 <textarea
                     id="observacao"
                     placeholder="Informações importantes..."
                 ></textarea>
-
             </div>
 
         </div>
@@ -297,7 +297,20 @@
             A avaliação deve ser realizada e validada por profissional habilitado.
         </div>
 
-        <div style="margin-top:20px;text-align:right">
+        <!-- =================================================
+             BOTÕES DE AÇÃO
+        ================================================== -->
+        <div class="acoes-triagem">
+
+            <button
+                class="btn-chamar-tv"
+                id="btnChamarTV"
+                type="button"
+                onclick="chamarPacienteNaTV()"
+                disabled
+            >
+                📺 Chamar paciente na TV
+            </button>
 
             <button
                 class="btn-principal"
@@ -311,15 +324,12 @@
         </div>
 
         <div id="mensagem"></div>
-
     </div>
-
 </div>
 
 <!-- =====================================================
      JANELA INTERNA DA TV
 ===================================================== -->
-
 <div
     id="tvModal"
     class="tv-modal"
@@ -329,7 +339,6 @@
     <div class="tv-modal-conteudo">
 
         <div class="tv-modal-topo">
-
             <strong>📺 Painel de chamadas — Sistema Sentinela</strong>
 
             <button
@@ -339,7 +348,6 @@
             >
                 ✕ Fechar TV
             </button>
-
         </div>
 
         <iframe
@@ -352,25 +360,21 @@
 </div>
 
 <script>
-
 // =========================================================
 // CONFIGURAÇÃO DA API
 // =========================================================
-
 const API_URL =
     "https://projeto-sentinela-1-792p.onrender.com";
 
 // =========================================================
 // VARIÁVEIS
 // =========================================================
-
 let pacienteSelecionado = null;
 let carregandoFila = false;
 
 // =========================================================
 // INICIALIZAÇÃO
 // =========================================================
-
 document.addEventListener("DOMContentLoaded", function () {
     carregarPacientes();
 });
@@ -378,9 +382,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // =========================================================
 // MOSTRAR OU ESCONDER CAMPO DE ALERGIA
 // =========================================================
-
 function mostrarCampoAlergia() {
-
     const resposta =
         document.getElementById("temAlergia").value;
 
@@ -391,24 +393,17 @@ function mostrarCampoAlergia() {
         document.getElementById("alergia");
 
     if (resposta === "Sim") {
-
         campo.style.display = "block";
-
     } else {
-
         campo.style.display = "none";
         alergia.value = "";
-
     }
-
 }
 
 // =========================================================
 // ABRIR TV DENTRO DO SISTEMA
 // =========================================================
-
 function abrirTV() {
-
     const modal = document.getElementById("tvModal");
     const frame = document.getElementById("tvFrame");
 
@@ -416,57 +411,98 @@ function abrirTV() {
     modal.setAttribute("aria-hidden", "false");
 
     if (!frame.dataset.carregado) {
-
         frame.src = "tv.html";
         frame.dataset.carregado = "true";
-
     }
-
 }
 
 // =========================================================
 // FECHAR TV
 // =========================================================
-
 function fecharTV() {
-
     const modal = document.getElementById("tvModal");
 
     modal.classList.remove("ativo");
     modal.setAttribute("aria-hidden", "true");
-
 }
 
 // =========================================================
 // FECHAR CLICANDO FORA DO PAINEL
 // =========================================================
-
 function fecharTVFora(event) {
-
     if (event.target.id === "tvModal") {
         fecharTV();
     }
-
 }
 
 // =========================================================
 // FECHAR COM ESC
 // =========================================================
-
 document.addEventListener("keydown", function (event) {
-
     if (event.key === "Escape") {
         fecharTV();
     }
-
 });
+
+// =========================================================
+// ENVIAR CHAMADA DO PACIENTE PARA A TV
+// =========================================================
+function chamarPacienteNaTV() {
+    if (!pacienteSelecionado) {
+        mostrarMensagem(
+            "Selecione um paciente antes de realizar a chamada.",
+            "erro"
+        );
+        return;
+    }
+
+    const chamada = {
+        nome: pacienteSelecionado.nome || "Paciente",
+        setor: "TRIAGEM",
+        sala: "SALA 01",
+        mensagem: "Dirija-se à sala indicada.",
+        dataHora: new Date().toISOString()
+    };
+
+    try {
+        // Guarda a chamada para a página da TV consultar.
+        localStorage.setItem(
+            "sentinela_chamada_tv",
+            JSON.stringify(chamada)
+        );
+
+        // Envia diretamente para o iframe, se ele já estiver aberto.
+        const frame = document.getElementById("tvFrame");
+
+        if (frame.contentWindow && frame.dataset.carregado) {
+            frame.contentWindow.postMessage(
+                {
+                    tipo: "CHAMADA_PACIENTE",
+                    dados: chamada
+                },
+                window.location.origin
+            );
+        }
+
+        mostrarMensagem(
+            `📺 Chamada enviada para ${chamada.nome} — TRIAGEM, SALA 01.`,
+            "sucesso"
+        );
+
+    } catch (erro) {
+        console.error("Erro ao enviar chamada:", erro);
+
+        mostrarMensagem(
+            "Não foi possível enviar a chamada para a TV.",
+            "erro"
+        );
+    }
+}
 
 // =========================================================
 // CARREGAR PACIENTES AGUARDANDO TRIAGEM
 // =========================================================
-
 async function carregarPacientes() {
-
     if (carregandoFila) return;
 
     carregandoFila = true;
@@ -483,7 +519,6 @@ async function carregarPacientes() {
     `;
 
     try {
-
         const resposta = await fetch(
             `${API_URL}/pacientes/triagem`,
             {
@@ -508,18 +543,15 @@ async function carregarPacientes() {
         fila.innerHTML = "";
 
         if (pacientes.length === 0) {
-
             fila.innerHTML = `
                 <div class="vazia">
                     🟢 Nenhum paciente aguardando triagem.
                 </div>
             `;
-
             return;
         }
 
         pacientes.forEach(function (paciente) {
-
             const card = document.createElement("div");
             card.className = "paciente-fila";
 
@@ -536,7 +568,6 @@ async function carregarPacientes() {
             info.append(nome, detalhes);
 
             const botaoSelecionar = document.createElement("button");
-
             botaoSelecionar.className = "btn-principal";
             botaoSelecionar.type = "button";
             botaoSelecionar.textContent = "Selecionar";
@@ -547,11 +578,9 @@ async function carregarPacientes() {
 
             card.append(info, botaoSelecionar);
             fila.appendChild(card);
-
         });
 
     } catch (erro) {
-
         console.error("Erro ao carregar pacientes:", erro);
 
         fila.innerHTML = `
@@ -562,25 +591,18 @@ async function carregarPacientes() {
         `;
 
     } finally {
-
         carregandoFila = false;
         botao.disabled = false;
-
     }
-
 }
 
 // =========================================================
 // SELECIONAR PACIENTE
 // =========================================================
-
 function selecionarPaciente(paciente) {
-
     if (!paciente) {
-
         mostrarMensagem("Paciente não encontrado.", "erro");
         return;
-
     }
 
     pacienteSelecionado = paciente;
@@ -590,6 +612,9 @@ function selecionarPaciente(paciente) {
 
     document.getElementById("cpf").value =
         paciente.cpf || "";
+
+    // Habilita o botão de chamada após selecionar o paciente.
+    document.getElementById("btnChamarTV").disabled = false;
 
     const selecionado =
         document.getElementById("pacienteSelecionado");
@@ -616,20 +641,15 @@ function selecionarPaciente(paciente) {
     limparMensagem();
 
     document.getElementById("sintoma").focus();
-
 }
 
 // =========================================================
 // SALVAR TRIAGEM
 // =========================================================
-
 async function salvarTriagem() {
-
     if (!pacienteSelecionado) {
-
         mostrarMensagem("Selecione um paciente primeiro.", "erro");
         return;
-
     }
 
     const sintoma =
@@ -650,17 +670,11 @@ async function salvarTriagem() {
     const observacao =
         document.getElementById("observacao").value.trim();
 
-    // Verifica se o sintoma foi selecionado.
-
     if (!sintoma) {
-
         mostrarMensagem("Selecione o sintoma principal.", "erro");
         document.getElementById("sintoma").focus();
         return;
-
     }
-
-    // Verifica a temperatura.
 
     if (
         !temperaturaTexto ||
@@ -668,34 +682,22 @@ async function salvarTriagem() {
         temperatura < 1 ||
         temperatura > 50
     ) {
-
         mostrarMensagem("Informe uma temperatura válida.", "erro");
         document.getElementById("temperatura").focus();
         return;
-
     }
 
-    // Verifica se a opção de alergia foi selecionada.
-
     if (!temAlergia) {
-
         mostrarMensagem("Informe se o paciente possui alergia.", "erro");
         document.getElementById("temAlergia").focus();
         return;
-
     }
 
-    // Se responder Sim, exige a descrição da alergia.
-
     if (temAlergia === "Sim" && !alergiaTexto) {
-
         mostrarMensagem("Informe qual é a alergia do paciente.", "erro");
         document.getElementById("alergia").focus();
         return;
-
     }
-
-    // Mantém a informação no campo alergia enviado à API.
 
     const alergia = temAlergia === "Sim"
         ? alergiaTexto
@@ -708,19 +710,15 @@ async function salvarTriagem() {
     botao.textContent = "⏳ Salvando...";
 
     try {
-
         const resposta = await fetch(
             `${API_URL}/triagem`,
             {
                 method: "POST",
-
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json"
                 },
-
                 body: JSON.stringify({
-
                     pacienteId: pacienteSelecionado.id,
                     nome: pacienteSelecionado.nome,
                     cpf: pacienteSelecionado.cpf || "",
@@ -728,7 +726,6 @@ async function salvarTriagem() {
                     temperatura,
                     alergia,
                     observacao
-
                 })
             }
         );
@@ -736,11 +733,9 @@ async function salvarTriagem() {
         const dados = await resposta.json();
 
         if (!resposta.ok) {
-
             throw new Error(
                 dados.erro || `Erro HTTP ${resposta.status}`
             );
-
         }
 
         mostrarMensagem(
@@ -753,33 +748,26 @@ async function salvarTriagem() {
         await carregarPacientes();
 
     } catch (erro) {
-
         console.error("Erro ao salvar triagem:", erro);
 
         mostrarMensagem("❌ " + erro.message, "erro");
 
     } finally {
-
         botao.disabled = false;
         botao.textContent = "🩺 Salvar triagem";
-
     }
-
 }
 
 // =========================================================
 // LIMPAR FORMULÁRIO
 // =========================================================
-
 function limparFormulario() {
-
     pacienteSelecionado = null;
 
     document.getElementById("nome").value = "";
     document.getElementById("cpf").value = "";
     document.getElementById("sintoma").value = "";
     document.getElementById("temperatura").value = "";
-
     document.getElementById("temAlergia").value = "";
     document.getElementById("alergia").value = "";
 
@@ -787,42 +775,36 @@ function limparFormulario() {
 
     document.getElementById("observacao").value = "";
 
+    document.getElementById("btnChamarTV").disabled = true;
+
     document.getElementById("pacienteSelecionado").textContent =
         "Nenhum paciente selecionado.";
-
 }
 
 // =========================================================
 // MENSAGENS
 // =========================================================
-
 function mostrarMensagem(texto, tipo) {
-
     const mensagem =
         document.getElementById("mensagem");
 
     mensagem.textContent = texto;
     mensagem.className = tipo;
     mensagem.style.display = "block";
-
 }
 
 function limparMensagem() {
-
     const mensagem =
         document.getElementById("mensagem");
 
     mensagem.textContent = "";
     mensagem.style.display = "none";
-
 }
 
 // =========================================================
 // ESCAPAR HTML
 // =========================================================
-
 function escapeHTML(valor) {
-
     return String(valor).replace(
         /[&<>"']/g,
         caractere => ({
@@ -833,27 +815,21 @@ function escapeHTML(valor) {
             "'": "&#039;"
         })[caractere]
     );
-
 }
 
 // =========================================================
 // ATUALIZAÇÃO AUTOMÁTICA DA FILA
 // =========================================================
-
 setInterval(function () {
-
     if (!document.hidden) {
         carregarPacientes();
     }
-
 }, 5000);
 
 // =========================================================
 // NAVEGAÇÃO AUTOMÁTICA PELO TECLADO
 // =========================================================
-
 document.addEventListener("keydown", function (event) {
-
     const campo = event.target;
 
     if (
@@ -861,8 +837,6 @@ document.addEventListener("keydown", function (event) {
         event.altKey ||
         event.metaKey
     ) return;
-
-    // Não interfere quando a janela da TV está aberta.
 
     if (
         document.getElementById("tvModal").classList.contains("ativo")
@@ -879,7 +853,6 @@ document.addEventListener("keydown", function (event) {
     if (indice === -1) return;
 
     if (event.key === "Enter") {
-
         if (
             campo.tagName === "TEXTAREA" ||
             campo.tagName === "BUTTON"
@@ -890,37 +863,30 @@ document.addEventListener("keydown", function (event) {
         if (campos[indice + 1]) {
             campos[indice + 1].focus();
         }
-
     }
 
     if (
         event.key === "ArrowDown" &&
         campo.tagName !== "SELECT"
     ) {
-
         event.preventDefault();
 
         if (campos[indice + 1]) {
             campos[indice + 1].focus();
         }
-
     }
 
     if (
         event.key === "ArrowUp" &&
         campo.tagName !== "SELECT"
     ) {
-
         event.preventDefault();
 
         if (campos[indice - 1]) {
             campos[indice - 1].focus();
         }
-
     }
-
 });
-
 </script>
 
 </body>
