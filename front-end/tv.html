@@ -86,14 +86,16 @@
             text-align: center;
         }
 
-        /* FILA DE TRIAGEM */
+        /* FILAS DE PACIENTES */
 
-        .waiting-box {
-            flex: 1.5;
+        .waiting-box,
+        .doctor-box {
+            flex: 1;
             min-height: 0;
         }
 
-        .waiting-count {
+        .waiting-count,
+        .doctor-count {
             background: #f7eeee;
             color: var(--principal);
             border-radius: 10px;
@@ -104,14 +106,16 @@
             margin-bottom: 12px;
         }
 
-        .waiting-list {
+        .waiting-list,
+        .doctor-list {
             list-style: none;
             width: 100%;
             overflow-y: auto;
             min-height: 0;
         }
 
-        .waiting-list li {
+        .waiting-list li,
+        .doctor-list li {
             display: flex;
             align-items: center;
             gap: 12px;
@@ -122,7 +126,8 @@
             border: 1px solid #eee3e3;
         }
 
-        .waiting-number {
+        .waiting-number,
+        .doctor-number {
             min-width: 34px;
             height: 34px;
             border-radius: 9px;
@@ -134,60 +139,34 @@
             font-weight: 800;
         }
 
-        .waiting-info {
+        .waiting-info,
+        .doctor-info {
             min-width: 0;
             text-align: left;
         }
 
-        .waiting-name {
+        .waiting-name,
+        .doctor-name {
             font-size: clamp(12px, 1.15vw, 17px);
             font-weight: 800;
             color: var(--texto);
             overflow-wrap: anywhere;
         }
 
-        .waiting-type {
+        .waiting-type,
+        .doctor-type {
             font-size: 11px;
             color: var(--texto-suave);
             margin-top: 4px;
         }
 
-        .waiting-empty {
+        .waiting-empty,
+        .doctor-empty {
             color: var(--texto-suave);
             text-align: center;
             padding: 20px 8px;
             font-size: 14px;
-        }
-
-        /* HISTÓRICO */
-
-        .history-box {
-            flex: 1;
-            min-height: 0;
-        }
-
-        .history-list {
-            list-style: none;
-            width: 100%;
-            overflow-y: auto;
-            font-size: clamp(11px, 1.05vw, 15px);
-            font-weight: 700;
-        }
-
-        .history-list li {
-            padding: 10px;
-            margin-bottom: 8px;
-            border-radius: 10px;
-            background: #faf7f7;
-            border: 1px solid #eee3e3;
-            overflow-wrap: anywhere;
-        }
-
-        .history-vazio {
-            color: var(--texto-suave);
-            text-align: center;
-            padding: 12px;
-            font-weight: 400;
+            display: block !important;
         }
 
         /* CHAMADA ATUAL */
@@ -296,6 +275,7 @@
         /* RESPONSIVIDADE */
 
         @media (max-width: 800px) {
+
             body {
                 height: auto;
                 min-height: 100vh;
@@ -311,12 +291,9 @@
                 grid-template-columns: 1fr;
             }
 
-            .waiting-box {
-                min-height: 300px;
-            }
-
-            .history-box {
-                min-height: 180px;
+            .waiting-box,
+            .doctor-box {
+                min-height: 250px;
             }
 
             .patient-box {
@@ -327,10 +304,12 @@
                 min-height: 85px;
             }
 
-            .waiting-name {
+            .waiting-name,
+            .doctor-name {
                 font-size: 15px;
             }
         }
+
     </style>
 </head>
 
@@ -341,6 +320,8 @@
     <!-- PAINEL ESQUERDO -->
 
     <div class="left-panel">
+
+        <!-- AGUARDANDO TRIAGEM -->
 
         <div class="box waiting-box">
 
@@ -360,15 +341,21 @@
 
         </div>
 
-        <div class="box history-box">
+        <!-- AGUARDANDO MÉDICO -->
+
+        <div class="box doctor-box">
 
             <div class="box-title">
-                Últimas chamadas
+                Aguardando atendimento médico
             </div>
 
-            <ul id="history-list" class="history-list">
-                <li class="history-vazio">
-                    Nenhuma chamada registrada.
+            <div class="doctor-count" id="doctor-count">
+                0 pacientes aguardando
+            </div>
+
+            <ul class="doctor-list" id="doctor-list">
+                <li class="doctor-empty">
+                    Carregando pacientes...
                 </li>
             </ul>
 
@@ -379,6 +366,8 @@
     <!-- PAINEL DIREITO -->
 
     <div class="right-panel">
+
+        <!-- CHAMADA ATUAL -->
 
         <div class="box patient-box">
 
@@ -398,6 +387,8 @@
             </div>
 
         </div>
+
+        <!-- LOGO -->
 
         <div class="box logo-box">
 
@@ -425,6 +416,7 @@ const API_URL =
 let ultimoId = null;
 let atualizando = false;
 
+
 // =====================================================
 // ELEMENTOS
 // =====================================================
@@ -441,17 +433,21 @@ const elementoTitulo =
 const elementoLocal =
     document.getElementById("call-location");
 
-const elementoHistorico =
-    document.getElementById("history-list");
-
 const elementoFila =
     document.getElementById("waiting-list");
 
 const elementoContagem =
     document.getElementById("waiting-count");
 
+const elementoFilaMedica =
+    document.getElementById("doctor-list");
+
+const elementoContagemMedica =
+    document.getElementById("doctor-count");
+
 const caixaPaciente =
     document.querySelector(".patient-box");
+
 
 // =====================================================
 // IDENTIFICAR TIPO DE CHAMADA
@@ -479,7 +475,9 @@ function identificarTipo(localTipo) {
         local: "CONSULTÓRIO",
         status: "O médico está chamando o paciente."
     };
+
 }
+
 
 // =====================================================
 // ATUALIZAR FILA DE TRIAGEM
@@ -490,6 +488,7 @@ function atualizarFila(pacientes) {
     elementoFila.innerHTML = "";
 
     if (!Array.isArray(pacientes)) {
+
         elementoContagem.textContent =
             "Não foi possível consultar a fila.";
 
@@ -500,16 +499,19 @@ function atualizarFila(pacientes) {
     }
 
     elementoContagem.textContent =
-        `${pacientes.length} ${pacientes.length === 1
-            ? "paciente aguardando"
-            : "pacientes aguardando"}`;
+        `${pacientes.length} ${
+            pacientes.length === 1
+                ? "paciente aguardando"
+                : "pacientes aguardando"
+        }`;
 
     if (pacientes.length === 0) {
 
         const vazio = document.createElement("li");
 
         vazio.className = "waiting-empty";
-        vazio.textContent = "Nenhum paciente aguardando triagem.";
+        vazio.textContent =
+            "Nenhum paciente aguardando triagem.";
 
         elementoFila.appendChild(vazio);
 
@@ -533,6 +535,7 @@ function atualizarFila(pacientes) {
 
         const tipo = document.createElement("div");
         tipo.className = "waiting-type";
+
         tipo.textContent =
             paciente.tipo === "Convenio"
                 ? "Convênio"
@@ -550,42 +553,82 @@ function atualizarFila(pacientes) {
 
 }
 
+
 // =====================================================
-// ATUALIZAR HISTÓRICO
+// ATUALIZAR FILA DE ATENDIMENTO MÉDICO
 // =====================================================
 
-function atualizarHistorico(historico) {
+function atualizarFilaMedica(triagens) {
 
-    elementoHistorico.innerHTML = "";
+    elementoFilaMedica.innerHTML = "";
 
-    if (!Array.isArray(historico) || historico.length === 0) {
+    if (!Array.isArray(triagens)) {
 
-        const vazio = document.createElement("li");
+        elementoContagemMedica.textContent =
+            "Não foi possível consultar a fila.";
 
-        vazio.className = "history-vazio";
-        vazio.textContent = "Nenhuma chamada registrada.";
-
-        elementoHistorico.appendChild(vazio);
+        elementoFilaMedica.innerHTML =
+            '<li class="doctor-empty">Erro ao carregar pacientes.</li>';
 
         return;
     }
 
-    // O backend coloca a chamada mais recente primeiro.
-    historico.slice(0, 5).forEach(function(item) {
+    elementoContagemMedica.textContent =
+        `${triagens.length} ${
+            triagens.length === 1
+                ? "paciente aguardando"
+                : "pacientes aguardando"
+        }`;
+
+    if (triagens.length === 0) {
+
+        const vazio = document.createElement("li");
+
+        vazio.className = "doctor-empty";
+        vazio.textContent =
+            "Nenhum paciente aguardando atendimento médico.";
+
+        elementoFilaMedica.appendChild(vazio);
+
+        return;
+    }
+
+    triagens.forEach(function(triagem, indice) {
 
         const li = document.createElement("li");
 
-        const tipo = identificarTipo(item.localTipo);
+        const numero = document.createElement("div");
+        numero.className = "doctor-number";
+        numero.textContent = indice + 1;
 
-        li.textContent =
-            `${tipo.local} ${item.localNumero || ""} - ` +
-            `${item.paciente || "Paciente"}`;
+        const info = document.createElement("div");
+        info.className = "doctor-info";
 
-        elementoHistorico.appendChild(li);
+        const nome = document.createElement("div");
+        nome.className = "doctor-name";
+        nome.textContent = triagem.nome || "Paciente";
+
+        const detalhes = document.createElement("div");
+        detalhes.className = "doctor-type";
+
+        const risco = triagem.risco
+            ? `Risco: ${triagem.risco}`
+            : "Aguardando consulta";
+
+        detalhes.textContent = risco;
+
+        info.appendChild(nome);
+        info.appendChild(detalhes);
+
+        li.appendChild(numero);
+        li.appendChild(info);
+
+        elementoFilaMedica.appendChild(li);
 
     });
 
 }
+
 
 // =====================================================
 // EXIBIR CHAMADA
@@ -594,7 +637,9 @@ function atualizarHistorico(historico) {
 function exibirChamada(chamada) {
 
     if (!chamada || !chamada.paciente) {
+
         exibirSemChamada();
+
         return;
     }
 
@@ -609,6 +654,7 @@ function exibirChamada(chamada) {
     elementoTitulo.textContent = tipo.titulo;
 
     elementoPaciente.textContent = nome;
+
     elementoPaciente.classList.remove("waiting");
 
     elementoStatus.textContent = tipo.status;
@@ -627,9 +673,11 @@ function exibirChamada(chamada) {
         void caixaPaciente.offsetWidth;
 
         caixaPaciente.classList.add("flash");
+
     }
 
 }
+
 
 // =====================================================
 // SEM CHAMADA ATIVA
@@ -651,10 +699,12 @@ function exibirSemChamada() {
     elementoLocal.hidden = true;
 
     ultimoId = null;
+
 }
 
+
 // =====================================================
-// CONSULTAR FILA
+// CONSULTAR FILA DE TRIAGEM
 // =====================================================
 
 async function consultarFila() {
@@ -671,7 +721,11 @@ async function consultarFila() {
     );
 
     if (!resposta.ok) {
-        throw new Error("Erro ao consultar fila de triagem.");
+
+        throw new Error(
+            "Erro ao consultar fila de triagem."
+        );
+
     }
 
     const pacientes = await resposta.json();
@@ -680,8 +734,41 @@ async function consultarFila() {
 
 }
 
+
 // =====================================================
-// CONSULTAR CHAMADAS
+// CONSULTAR FILA MÉDICA
+// =====================================================
+
+async function consultarFilaMedica() {
+
+    const resposta = await fetch(
+        `${API_URL}/triagens/aguardando`,
+        {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            },
+            cache: "no-store"
+        }
+    );
+
+    if (!resposta.ok) {
+
+        throw new Error(
+            "Erro ao consultar fila médica."
+        );
+
+    }
+
+    const triagens = await resposta.json();
+
+    atualizarFilaMedica(triagens);
+
+}
+
+
+// =====================================================
+// CONSULTAR CHAMADA ATUAL
 // =====================================================
 
 async function consultarChamadas() {
@@ -698,19 +785,22 @@ async function consultarChamadas() {
     );
 
     if (!resposta.ok) {
-        throw new Error("Erro ao consultar chamadas.");
+
+        throw new Error(
+            "Erro ao consultar chamada atual."
+        );
+
     }
 
     const dados = await resposta.json();
 
     exibirChamada(dados.chamada || null);
 
-    atualizarHistorico(dados.historico || []);
-
 }
 
+
 // =====================================================
-// ATUALIZAR PAINEL
+// ATUALIZAR PAINEL COMPLETO
 // =====================================================
 
 async function atualizar() {
@@ -719,8 +809,8 @@ async function atualizar() {
 
     atualizando = true;
 
-    // Cada painel é atualizado separadamente.
-    // Assim, um erro na fila não impede a chamada de funcionar.
+
+    // FILA DE TRIAGEM
 
     try {
 
@@ -728,7 +818,7 @@ async function atualizar() {
 
     } catch (erro) {
 
-        console.error("Erro na fila:", erro);
+        console.error("Erro na fila de triagem:", erro);
 
         elementoContagem.textContent =
             "Erro ao consultar a fila.";
@@ -738,13 +828,35 @@ async function atualizar() {
 
     }
 
+
+    // FILA MÉDICA
+
+    try {
+
+        await consultarFilaMedica();
+
+    } catch (erro) {
+
+        console.error("Erro na fila médica:", erro);
+
+        elementoContagemMedica.textContent =
+            "Erro ao consultar a fila.";
+
+        elementoFilaMedica.innerHTML =
+            '<li class="doctor-empty">Verifique a conexão com o servidor.</li>';
+
+    }
+
+
+    // CHAMADA ATUAL
+
     try {
 
         await consultarChamadas();
 
     } catch (erro) {
 
-        console.error("Erro nas chamadas:", erro);
+        console.error("Erro na chamada:", erro);
 
         elementoTitulo.textContent =
             "ERRO DE CONEXÃO";
@@ -761,9 +873,11 @@ async function atualizar() {
 
     }
 
+
     atualizando = false;
 
 }
+
 
 // =====================================================
 // INICIALIZAÇÃO
