@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -243,14 +244,37 @@
 
             </div>
 
+            <!-- =====================================================
+                 ALERGIA
+            ===================================================== -->
+
             <div class="campo">
 
-                <label for="alergia">Alergia</label>
+                <label for="temAlergia">Possui alergia?</label>
+
+                <select
+                    id="temAlergia"
+                    onchange="mostrarCampoAlergia()"
+                >
+                    <option value="">Selecione</option>
+                    <option value="Não">Não</option>
+                    <option value="Sim">Sim</option>
+                </select>
+
+            </div>
+
+            <div
+                class="campo"
+                id="campoQualAlergia"
+                style="display: none;"
+            >
+
+                <label for="alergia">Qual alergia?</label>
 
                 <input
                     type="text"
                     id="alergia"
-                    placeholder="Informe se houver"
+                    placeholder="Informe qual é a alergia"
                 >
 
             </div>
@@ -352,6 +376,34 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // =========================================================
+// MOSTRAR OU ESCONDER CAMPO DE ALERGIA
+// =========================================================
+
+function mostrarCampoAlergia() {
+
+    const resposta =
+        document.getElementById("temAlergia").value;
+
+    const campo =
+        document.getElementById("campoQualAlergia");
+
+    const alergia =
+        document.getElementById("alergia");
+
+    if (resposta === "Sim") {
+
+        campo.style.display = "block";
+
+    } else {
+
+        campo.style.display = "none";
+        alergia.value = "";
+
+    }
+
+}
+
+// =========================================================
 // ABRIR TV DENTRO DO SISTEMA
 // =========================================================
 
@@ -363,12 +415,11 @@ function abrirTV() {
     modal.classList.add("ativo");
     modal.setAttribute("aria-hidden", "false");
 
-    // Carrega o arquivo apenas na primeira abertura.
-    if (
-        !frame.dataset.carregado
-    ) {
+    if (!frame.dataset.carregado) {
+
         frame.src = "tv.html";
         frame.dataset.carregado = "true";
+
     }
 
 }
@@ -590,11 +641,16 @@ async function salvarTriagem() {
     const temperatura =
         Number(temperaturaTexto);
 
-    const alergia =
+    const temAlergia =
+        document.getElementById("temAlergia").value;
+
+    const alergiaTexto =
         document.getElementById("alergia").value.trim();
 
     const observacao =
         document.getElementById("observacao").value.trim();
+
+    // Verifica se o sintoma foi selecionado.
 
     if (!sintoma) {
 
@@ -603,6 +659,8 @@ async function salvarTriagem() {
         return;
 
     }
+
+    // Verifica a temperatura.
 
     if (
         !temperaturaTexto ||
@@ -616,6 +674,32 @@ async function salvarTriagem() {
         return;
 
     }
+
+    // Verifica se a opção de alergia foi selecionada.
+
+    if (!temAlergia) {
+
+        mostrarMensagem("Informe se o paciente possui alergia.", "erro");
+        document.getElementById("temAlergia").focus();
+        return;
+
+    }
+
+    // Se responder Sim, exige a descrição da alergia.
+
+    if (temAlergia === "Sim" && !alergiaTexto) {
+
+        mostrarMensagem("Informe qual é a alergia do paciente.", "erro");
+        document.getElementById("alergia").focus();
+        return;
+
+    }
+
+    // Mantém a informação no campo alergia enviado à API.
+
+    const alergia = temAlergia === "Sim"
+        ? alergiaTexto
+        : "Não";
 
     const botao =
         document.getElementById("btnSalvar");
@@ -695,7 +779,12 @@ function limparFormulario() {
     document.getElementById("cpf").value = "";
     document.getElementById("sintoma").value = "";
     document.getElementById("temperatura").value = "";
+
+    document.getElementById("temAlergia").value = "";
     document.getElementById("alergia").value = "";
+
+    document.getElementById("campoQualAlergia").style.display = "none";
+
     document.getElementById("observacao").value = "";
 
     document.getElementById("pacienteSelecionado").textContent =
@@ -774,6 +863,7 @@ document.addEventListener("keydown", function (event) {
     ) return;
 
     // Não interfere quando a janela da TV está aberta.
+
     if (
         document.getElementById("tvModal").classList.contains("ativo")
     ) return;
