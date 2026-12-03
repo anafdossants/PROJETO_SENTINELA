@@ -443,11 +443,10 @@ document.addEventListener("keydown", function (event) {
         fecharTV();
     }
 });
-
 // =========================================================
 // ENVIAR CHAMADA DO PACIENTE PARA A TV
 // =========================================================
-    
+
 async function chamarPacienteNaTV() {
 
     if (!pacienteSelecionado) {
@@ -506,51 +505,7 @@ async function chamarPacienteNaTV() {
         botao.textContent = "📺 Chamar paciente na TV";
     }
 }
-
-
-    const chamada = {
-        nome: pacienteSelecionado.nome || "Paciente",
-        setor: "TRIAGEM",
-        sala: "SALA 01",
-        mensagem: "Dirija-se à sala indicada.",
-        dataHora: new Date().toISOString()
-    };
-
-    try {
-        // Guarda a chamada para a página da TV consultar.
-        localStorage.setItem(
-            "sentinela_chamada_tv",
-            JSON.stringify(chamada)
-        );
-
-        // Envia diretamente para o iframe, se ele já estiver aberto.
-        const frame = document.getElementById("tvFrame");
-
-        if (frame.contentWindow && frame.dataset.carregado) {
-            frame.contentWindow.postMessage(
-                {
-                    tipo: "CHAMADA_PACIENTE",
-                    dados: chamada
-                },
-                window.location.origin
-            );
-        }
-
-        mostrarMensagem(
-            `📺 Chamada enviada para ${chamada.nome} — TRIAGEM, SALA 01.`,
-            "sucesso"
-        );
-
-    } catch (erro) {
-        console.error("Erro ao enviar chamada:", erro);
-
-        mostrarMensagem(
-            "Não foi possível enviar a chamada para a TV.",
-            "erro"
-        );
-    }
-}
-
+    
 // =========================================================
 // CARREGAR PACIENTES AGUARDANDO TRIAGEM
 // =========================================================
