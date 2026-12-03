@@ -356,6 +356,27 @@ senhaInput.addEventListener("keydown", function(event) {
     }
 });
 
+        async function copiarUsuario(nome) {
+
+    try {
+
+        await navigator.clipboard.writeText(nome);
+
+        usuarioInput.value = nome;
+
+        mensagem.textContent =
+            "Usuário " + nome + " selecionado.";
+
+    } catch (error) {
+
+        usuarioInput.value = nome;
+
+        mensagem.textContent =
+            "Usuário preenchido: " + nome;
+
+    }
+
+}
     </script>
 
 </body>
