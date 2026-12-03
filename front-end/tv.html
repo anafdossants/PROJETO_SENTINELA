@@ -41,7 +41,7 @@
             width: 96%;
             height: 96%;
             display: grid;
-            grid-template-columns: 31% 69%;
+            grid-template-columns: 35% 65%;
             gap: 18px;
             min-height: 0;
         }
@@ -59,12 +59,9 @@
             background: rgba(255,255,255,.97);
             border: 1px solid var(--borda);
             border-radius: 20px;
-            padding: 24px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
             box-shadow: var(--sombra);
             overflow: hidden;
         }
@@ -79,90 +76,127 @@
             background: var(--principal);
         }
 
-        /* LOCAL DA CHAMADA */
-
-        .local-box {
-            flex: 1;
-            background: linear-gradient(145deg, var(--principal), var(--principal-escuro));
-            border: none;
-            color: white;
-        }
-
-        .local-box::before,
-        .logo-box::before {
-            background: rgba(255,255,255,.8);
-        }
-
         .box-title {
             color: var(--principal);
-            font-size: clamp(15px, 2vw, 28px);
+            font-size: clamp(15px, 1.7vw, 25px);
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             margin-bottom: 18px;
+            text-align: center;
         }
 
-        .local-box .box-title {
-            color: rgba(255,255,255,.88);
-            font-size: clamp(14px, 1.7vw, 24px);
+        /* FILA DE TRIAGEM */
+
+        .waiting-box {
+            flex: 1.5;
+            min-height: 0;
         }
 
-        .local-number {
+        .waiting-count {
+            background: #f7eeee;
+            color: var(--principal);
+            border-radius: 10px;
+            padding: 9px;
+            text-align: center;
+            font-weight: 800;
+            font-size: clamp(12px, 1.2vw, 17px);
+            margin-bottom: 12px;
+        }
+
+        .waiting-list {
+            list-style: none;
+            width: 100%;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .waiting-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 9px;
+            border-radius: 11px;
+            background: #faf7f7;
+            border: 1px solid #eee3e3;
+        }
+
+        .waiting-number {
+            min-width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--principal);
             color: white;
-            font-size: clamp(55px, 8vw, 120px);
-            font-weight: 900;
-            line-height: 1;
-            text-shadow: 0 5px 15px rgba(0,0,0,.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .waiting-info {
+            min-width: 0;
+            text-align: left;
+        }
+
+        .waiting-name {
+            font-size: clamp(12px, 1.15vw, 17px);
+            font-weight: 800;
+            color: var(--texto);
+            overflow-wrap: anywhere;
+        }
+
+        .waiting-type {
+            font-size: 11px;
+            color: var(--texto-suave);
+            margin-top: 4px;
+        }
+
+        .waiting-empty {
+            color: var(--texto-suave);
+            text-align: center;
+            padding: 20px 8px;
+            font-size: 14px;
         }
 
         /* HISTÓRICO */
 
         .history-box {
             flex: 1;
-            justify-content: flex-start;
-            align-items: stretch;
-        }
-
-        .history-box .box-title {
-            text-align: center;
-            width: 100%;
+            min-height: 0;
         }
 
         .history-list {
             list-style: none;
             width: 100%;
-            color: var(--texto);
-            font-size: clamp(12px, 1.25vw, 18px);
+            overflow-y: auto;
+            font-size: clamp(11px, 1.05vw, 15px);
             font-weight: 700;
-            text-align: left;
-            overflow: hidden;
         }
 
         .history-list li {
-            padding: 12px;
+            padding: 10px;
             margin-bottom: 8px;
             border-radius: 10px;
             background: #faf7f7;
             border: 1px solid #eee3e3;
-        }
-
-        .history-list li::before {
-            content: "•";
-            color: var(--principal);
-            font-size: 20px;
-            margin-right: 8px;
+            overflow-wrap: anywhere;
         }
 
         .history-vazio {
             color: var(--texto-suave);
             text-align: center;
             padding: 12px;
+            font-weight: 400;
         }
 
-        /* PACIENTE CHAMADO */
+        /* CHAMADA ATUAL */
 
         .patient-box {
             flex: 4;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
             background: linear-gradient(145deg, #fff, #faf5f5);
         }
 
@@ -174,25 +208,16 @@
         .patient-name {
             width: 100%;
             color: var(--principal);
-            font-size: clamp(28px, 5.2vw, 76px);
+            font-size: clamp(28px, 5vw, 76px);
             font-weight: 900;
             line-height: 1.15;
-            word-break: break-word;
+            overflow-wrap: anywhere;
             text-transform: uppercase;
         }
 
         .patient-name.waiting {
             color: var(--texto-suave);
             font-size: clamp(20px, 3.5vw, 48px);
-        }
-
-        .patient-box::after {
-            content: "🏥";
-            position: absolute;
-            right: 24px;
-            top: 22px;
-            font-size: 30px;
-            opacity: .12;
         }
 
         .patient-status {
@@ -202,15 +227,31 @@
             font-weight: 600;
         }
 
+        .call-location {
+            margin-top: 24px;
+            padding: 12px 25px;
+            background: #f7eeee;
+            border-radius: 12px;
+            color: var(--principal);
+            font-size: clamp(15px, 1.7vw, 25px);
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
         /* LOGO */
 
         .logo-box {
-            flex: 1;
+            flex: 0.7;
             background: var(--principal);
             border: none;
             flex-direction: row;
             justify-content: center;
+            align-items: center;
             gap: 15px;
+        }
+
+        .logo-box::before {
+            background: rgba(255,255,255,.8);
         }
 
         .logo-icon {
@@ -252,14 +293,6 @@
             animation: flash .7s ease 3;
         }
 
-        /* ERRO */
-
-        .erro-tv {
-            color: #B42318;
-            font-size: clamp(16px, 2vw, 24px);
-            font-weight: 700;
-        }
-
         /* RESPONSIVIDADE */
 
         @media (max-width: 800px) {
@@ -278,13 +311,8 @@
                 grid-template-columns: 1fr;
             }
 
-            .left-panel,
-            .right-panel {
-                gap: 14px;
-            }
-
-            .local-box {
-                min-height: 180px;
+            .waiting-box {
+                min-height: 300px;
             }
 
             .history-box {
@@ -292,30 +320,14 @@
             }
 
             .patient-box {
-                min-height: 280px;
+                min-height: 300px;
             }
 
             .logo-box {
-                min-height: 90px;
+                min-height: 85px;
             }
 
-            .box-title {
-                font-size: 20px;
-            }
-
-            .local-number {
-                font-size: 70px;
-            }
-
-            .patient-name {
-                font-size: 34px;
-            }
-
-            .patient-name.waiting {
-                font-size: 23px;
-            }
-
-            .history-list {
+            .waiting-name {
                 font-size: 15px;
             }
         }
@@ -330,15 +342,21 @@
 
     <div class="left-panel">
 
-        <div class="box local-box">
+        <div class="box waiting-box">
 
-            <div class="box-title" id="local-tipo">
-                LOCAL DA CHAMADA
+            <div class="box-title">
+                Aguardando triagem
             </div>
 
-            <div class="local-number" id="local-numero">
-                --
+            <div class="waiting-count" id="waiting-count">
+                0 pacientes aguardando
             </div>
+
+            <ul class="waiting-list" id="waiting-list">
+                <li class="waiting-empty">
+                    Carregando fila de pacientes...
+                </li>
+            </ul>
 
         </div>
 
@@ -368,18 +386,15 @@
                 AGUARDANDO CHAMADA
             </div>
 
-            <div
-                class="patient-name waiting"
-                id="patient-name"
-            >
+            <div class="patient-name waiting" id="patient-name">
                 NENHUMA CHAMADA ATIVA
             </div>
 
-            <div
-                class="patient-status"
-                id="patient-status"
-            >
+            <div class="patient-status" id="patient-status">
                 Aguarde a próxima chamada.
+            </div>
+
+            <div class="call-location" id="call-location" hidden>
             </div>
 
         </div>
@@ -424,13 +439,16 @@ const elementoTitulo =
     document.getElementById("call-title");
 
 const elementoLocal =
-    document.getElementById("local-tipo");
-
-const elementoNumero =
-    document.getElementById("local-numero");
+    document.getElementById("call-location");
 
 const elementoHistorico =
     document.getElementById("history-list");
+
+const elementoFila =
+    document.getElementById("waiting-list");
+
+const elementoContagem =
+    document.getElementById("waiting-count");
 
 const caixaPaciente =
     document.querySelector(".patient-box");
@@ -464,6 +482,75 @@ function identificarTipo(localTipo) {
 }
 
 // =====================================================
+// ATUALIZAR FILA DE TRIAGEM
+// =====================================================
+
+function atualizarFila(pacientes) {
+
+    elementoFila.innerHTML = "";
+
+    if (!Array.isArray(pacientes)) {
+        elementoContagem.textContent =
+            "Não foi possível consultar a fila.";
+
+        elementoFila.innerHTML =
+            '<li class="waiting-empty">Erro ao carregar pacientes.</li>';
+
+        return;
+    }
+
+    elementoContagem.textContent =
+        `${pacientes.length} ${pacientes.length === 1
+            ? "paciente aguardando"
+            : "pacientes aguardando"}`;
+
+    if (pacientes.length === 0) {
+
+        const vazio = document.createElement("li");
+
+        vazio.className = "waiting-empty";
+        vazio.textContent = "Nenhum paciente aguardando triagem.";
+
+        elementoFila.appendChild(vazio);
+
+        return;
+    }
+
+    pacientes.forEach(function(paciente, indice) {
+
+        const li = document.createElement("li");
+
+        const numero = document.createElement("div");
+        numero.className = "waiting-number";
+        numero.textContent = indice + 1;
+
+        const info = document.createElement("div");
+        info.className = "waiting-info";
+
+        const nome = document.createElement("div");
+        nome.className = "waiting-name";
+        nome.textContent = paciente.nome || "Paciente";
+
+        const tipo = document.createElement("div");
+        tipo.className = "waiting-type";
+        tipo.textContent =
+            paciente.tipo === "Convenio"
+                ? "Convênio"
+                : paciente.tipo || "Atendimento";
+
+        info.appendChild(nome);
+        info.appendChild(tipo);
+
+        li.appendChild(numero);
+        li.appendChild(info);
+
+        elementoFila.appendChild(li);
+
+    });
+
+}
+
+// =====================================================
 // ATUALIZAR HISTÓRICO
 // =====================================================
 
@@ -483,8 +570,8 @@ function atualizarHistorico(historico) {
         return;
     }
 
-    // Mostra as cinco chamadas mais recentes.
-    historico.slice(-5).reverse().forEach(function(item) {
+    // O backend coloca a chamada mais recente primeiro.
+    historico.slice(0, 5).forEach(function(item) {
 
         const li = document.createElement("li");
 
@@ -526,10 +613,10 @@ function exibirChamada(chamada) {
 
     elementoStatus.textContent = tipo.status;
 
-    elementoLocal.textContent = tipo.local;
+    elementoLocal.textContent =
+        `${tipo.local} ${chamada.localNumero || "01"}`;
 
-    elementoNumero.textContent =
-        chamada.localNumero || "--";
+    elementoLocal.hidden = false;
 
     if (identificador !== ultimoId) {
 
@@ -561,12 +648,65 @@ function exibirSemChamada() {
     elementoStatus.textContent =
         "Aguarde a próxima chamada.";
 
-    elementoLocal.textContent =
-        "LOCAL DA CHAMADA";
-
-    elementoNumero.textContent = "--";
+    elementoLocal.hidden = true;
 
     ultimoId = null;
+}
+
+// =====================================================
+// CONSULTAR FILA
+// =====================================================
+
+async function consultarFila() {
+
+    const resposta = await fetch(
+        `${API_URL}/pacientes/triagem`,
+        {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            },
+            cache: "no-store"
+        }
+    );
+
+    if (!resposta.ok) {
+        throw new Error("Erro ao consultar fila de triagem.");
+    }
+
+    const pacientes = await resposta.json();
+
+    atualizarFila(pacientes);
+
+}
+
+// =====================================================
+// CONSULTAR CHAMADAS
+// =====================================================
+
+async function consultarChamadas() {
+
+    const resposta = await fetch(
+        `${API_URL}/tv/chamada`,
+        {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            },
+            cache: "no-store"
+        }
+    );
+
+    if (!resposta.ok) {
+        throw new Error("Erro ao consultar chamadas.");
+    }
+
+    const dados = await resposta.json();
+
+    exibirChamada(dados.chamada || null);
+
+    atualizarHistorico(dados.historico || []);
+
 }
 
 // =====================================================
@@ -579,36 +719,32 @@ async function atualizar() {
 
     atualizando = true;
 
+    // Cada painel é atualizado separadamente.
+    // Assim, um erro na fila não impede a chamada de funcionar.
+
     try {
 
-        const resposta = await fetch(
-            `${API_URL}/tv/chamada`,
-            {
-                method: "GET",
-                headers: {
-                    "Accept": "application/json"
-                },
-                cache: "no-store"
-            }
-        );
-
-        if (!resposta.ok) {
-            throw new Error(
-                `Erro ao consultar chamadas: HTTP ${resposta.status}`
-            );
-        }
-
-        const dados = await resposta.json();
-
-        // A chamada ativa vem do backend.
-        exibirChamada(dados.chamada || null);
-
-        // O histórico é atualizado separadamente.
-        atualizarHistorico(dados.historico || []);
+        await consultarFila();
 
     } catch (erro) {
 
-        console.error("Erro ao atualizar TV:", erro);
+        console.error("Erro na fila:", erro);
+
+        elementoContagem.textContent =
+            "Erro ao consultar a fila.";
+
+        elementoFila.innerHTML =
+            '<li class="waiting-empty">Verifique a conexão com o servidor.</li>';
+
+    }
+
+    try {
+
+        await consultarChamadas();
+
+    } catch (erro) {
+
+        console.error("Erro nas chamadas:", erro);
 
         elementoTitulo.textContent =
             "ERRO DE CONEXÃO";
@@ -621,11 +757,12 @@ async function atualizar() {
         elementoStatus.textContent =
             "Verifique a conexão com o servidor.";
 
-    } finally {
-
-        atualizando = false;
+        elementoLocal.hidden = true;
 
     }
+
+    atualizando = false;
+
 }
 
 // =====================================================
