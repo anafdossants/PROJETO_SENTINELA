@@ -305,6 +305,35 @@
 
         }
 
+        
+/* =================================================
+   NAVEGAÇÃO AUTOMÁTICA PELO TECLADO
+   ================================================= */
+
+// Usuário: Enter ou seta para baixo vai para Senha
+usuarioInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" || event.key === "ArrowDown") {
+        event.preventDefault();
+        senhaInput.focus();
+    }
+});
+
+// Senha: Enter aciona o botão Entrar
+senhaInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        formulario.requestSubmit();
+    }
+});
+
+// Seta para cima volta para Usuário
+senhaInput.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowUp") {
+        event.preventDefault();
+        usuarioInput.focus();
+    }
+});
+
     </script>
 
 </body>
