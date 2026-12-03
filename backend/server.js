@@ -635,6 +635,63 @@ app.post("/tv/chamar", (req, res) => {
     }
 });
 
+
+
+// ======================================================
+// TV - CHAMAR PACIENTE
+// ======================================================
+
+app.post("/tv/chamar", (req, res) => {
+    try {
+        const db = readDB();
+
+        const paciente = String(req.body.paciente || "").trim();
+        const localTipo = String(req.body.localTipo || "GUICHÊ").trim();
+        const localNumero = String(req.body.localNumero || "01").trim();
+
+        if (!paciente) {
+            return res.status(400).json({
+                sucesso: false,
+                erro: "Nome do paciente obrigatório."
+            });
+        }
+
+        const chamada = {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+            paciente,
+            localTipo,
+            localNumero,
+            hora: new Date().toLocaleTimeString("pt-BR", {
+                hour: "2-digit",
+                minute: "2-digit"
+            }),
+            createdAt: new Date().toISOString()
+        };
+
+        db.tv_chamada = chamada;
+
+        db.tv_historico.unshift(chamada);
+        db.tv_historico = db.tv_historico.slice(0, 5);
+
+        writeDB(db);
+
+        res.json({
+            sucesso: true,
+            chamada,
+            historico: db.tv_historico
+        });
+
+    } catch (erro) {
+        console.error("Erro ao chamar paciente:", erro);
+
+        res.status(500).json({
+            sucesso: false,
+            erro: "Erro ao realizar chamada."
+        });
+    }
+});
+
+
 // ======================================================
 // TV - CONSULTAR CHAMADA
 // ======================================================
@@ -643,19 +700,20 @@ app.get("/tv/chamada", (req, res) => {
     try {
         const db = readDB();
 
-        return res.json({
+        res.set("Cache-Control", "no-store");
+
+        res.json({
             chamada: db.tv_chamada,
-            historico: db.tv_historico
+            historico: db.tv_historico || []
         });
 
     } catch (erro) {
-        console.error("Erro ao consultar TV:", erro);
-
-        return res.status(500).json({
-            erro: "Erro ao consultar TV."
+        res.status(500).json({
+            erro: "Erro ao consultar chamadas."
         });
     }
 });
+
 
 // ======================================================
 // TV - LIMPAR CHAMADA
@@ -666,20 +724,20 @@ app.post("/tv/limpar", (req, res) => {
         const db = readDB();
 
         db.tv_chamada = null;
+
         writeDB(db);
 
-        return res.json({
+        res.json({
             sucesso: true
         });
 
     } catch (erro) {
-        console.error("Erro ao limpar chamada:", erro);
-
-        return res.status(500).json({
+        res.status(500).json({
             erro: "Erro ao limpar chamada."
         });
     }
 });
+
 
 // ======================================================
 // LISTA DE MEDICAÇÕES
