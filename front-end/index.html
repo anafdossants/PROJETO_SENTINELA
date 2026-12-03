@@ -56,20 +56,31 @@
 
                 <!-- USUÁRIO -->
 
-                <div class="campo">
+         <!-- USUÁRIO -->
 
-                    <label for="usuario">
-                        Usuário
-                    </label>
+<div class="usuarios-disponiveis">
 
-                    <input
-                        id="usuario"
-                        type="text"
-                        placeholder="Digite seu usuário"
-                        autocomplete="username"
-                    >
+    <span>Selecione o usuário:</span>
 
-                </div>
+    <input type="hidden" id="usuario">
+
+    <div class="lista-usuarios">
+
+        <button type="button" onclick="selecionarUsuario('atendimento', this)">
+            Atendimento
+        </button>
+
+        <button type="button" onclick="selecionarUsuario('triagem', this)">
+            Triagem
+        </button>
+
+        <button type="button" onclick="selecionarUsuario('medico', this)">
+            Médico
+        </button>
+
+    </div>
+
+</div>
 
 <!-- USUÁRIOS DISPONÍVEIS -->
 
