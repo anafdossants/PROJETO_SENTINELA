@@ -1556,3 +1556,39 @@ label {
     }
 }
 
+/* USUÁRIOS DISPONÍVEIS NO LOGIN */
+
+.usuarios-disponiveis {
+    margin-top: 12px;
+    margin-bottom: 18px;
+}
+
+.usuarios-disponiveis span {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.lista-usuarios {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.lista-usuarios button {
+    flex: 1;
+    padding: 9px 6px;
+    border: 1px solid #680E0E;
+    border-radius: 6px;
+    background: transparent;
+    color: #680E0E;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.lista-usuarios button:hover {
+    background: #680E0E;
+    color: white;
+}
