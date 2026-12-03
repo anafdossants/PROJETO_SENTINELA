@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -8,10 +9,6 @@
     <title>TV - Chamadas | Sistema Sentinela</title>
 
     <style>
-        /* =====================================================
-           RESET E CORES
-        ===================================================== */
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -23,54 +20,29 @@
             --principal: #680E0E;
             --principal-escuro: #3F0707;
             --principal-claro: #9E3030;
-
-            --fundo: #f5f6f8;
-            --branco: #ffffff;
-
             --texto: #241f20;
             --texto-suave: #756b6b;
-
             --borda: #e7dddd;
-
-            --sombra: 0 12px 35px rgba(0, 0, 0, 0.12);
+            --sombra: 0 12px 35px rgba(0,0,0,.12);
         }
-
-        /* =====================================================
-           BODY
-        ===================================================== */
 
         body {
             width: 100%;
             height: 100vh;
-            min-height: 0;
-
-            background: linear-gradient(
-                135deg,
-                #f7f3f3 0%,
-                #ffffff 50%,
-                #f1eaea 100%
-            );
-
+            background: linear-gradient(135deg, #f7f3f3, #fff, #f1eaea);
             display: flex;
             justify-content: center;
             align-items: center;
-
             overflow: hidden;
             color: var(--texto);
         }
 
-        /* =====================================================
-           CONTAINER
-        ===================================================== */
-
         .tv-container {
             width: 96%;
             height: 96%;
-
             display: grid;
             grid-template-columns: 31% 69%;
             gap: 18px;
-
             min-height: 0;
         }
 
@@ -82,27 +54,17 @@
             min-height: 0;
         }
 
-        /* =====================================================
-           CARDS
-        ===================================================== */
-
         .box {
             position: relative;
-
-            background: rgba(255, 255, 255, 0.97);
-
+            background: rgba(255,255,255,.97);
             border: 1px solid var(--borda);
             border-radius: 20px;
-
             padding: 24px;
-
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-
             text-align: center;
-
             box-shadow: var(--sombra);
             overflow: hidden;
         }
@@ -110,36 +72,25 @@
         .box::before {
             content: "";
             position: absolute;
-
             top: 0;
             left: 0;
-
             width: 100%;
             height: 7px;
-
             background: var(--principal);
         }
 
-        /* =====================================================
-           LOCAL
-        ===================================================== */
+        /* LOCAL DA CHAMADA */
 
         .local-box {
             flex: 1;
-
-            background: linear-gradient(
-                145deg,
-                var(--principal),
-                var(--principal-escuro)
-            );
-
+            background: linear-gradient(145deg, var(--principal), var(--principal-escuro));
             border: none;
             color: white;
         }
 
         .local-box::before,
         .logo-box::before {
-            background: rgba(255, 255, 255, .8);
+            background: rgba(255,255,255,.8);
         }
 
         .box-title {
@@ -152,7 +103,7 @@
         }
 
         .local-box .box-title {
-            color: rgba(255, 255, 255, .88);
+            color: rgba(255,255,255,.88);
             font-size: clamp(14px, 1.7vw, 24px);
         }
 
@@ -161,12 +112,10 @@
             font-size: clamp(55px, 8vw, 120px);
             font-weight: 900;
             line-height: 1;
-            text-shadow: 0 5px 15px rgba(0, 0, 0, .25);
+            text-shadow: 0 5px 15px rgba(0,0,0,.25);
         }
 
-        /* =====================================================
-           HISTÓRICO
-        ===================================================== */
+        /* HISTÓRICO */
 
         .history-box {
             flex: 1;
@@ -182,19 +131,16 @@
         .history-list {
             list-style: none;
             width: 100%;
-
             color: var(--texto);
             font-size: clamp(12px, 1.25vw, 18px);
             font-weight: 700;
             text-align: left;
-
             overflow: hidden;
         }
 
         .history-list li {
             padding: 12px;
             margin-bottom: 8px;
-
             border-radius: 10px;
             background: #faf7f7;
             border: 1px solid #eee3e3;
@@ -213,18 +159,11 @@
             padding: 12px;
         }
 
-        /* =====================================================
-           PACIENTE
-        ===================================================== */
+        /* PACIENTE CHAMADO */
 
         .patient-box {
             flex: 4;
-
-            background: linear-gradient(
-                145deg,
-                #ffffff,
-                #faf5f5
-            );
+            background: linear-gradient(145deg, #fff, #faf5f5);
         }
 
         .patient-box .box-title {
@@ -234,12 +173,10 @@
 
         .patient-name {
             width: 100%;
-
             color: var(--principal);
             font-size: clamp(28px, 5.2vw, 76px);
             font-weight: 900;
             line-height: 1.15;
-
             word-break: break-word;
             text-transform: uppercase;
         }
@@ -251,11 +188,9 @@
 
         .patient-box::after {
             content: "🏥";
-
             position: absolute;
             right: 24px;
             top: 22px;
-
             font-size: 30px;
             opacity: .12;
         }
@@ -267,16 +202,12 @@
             font-weight: 600;
         }
 
-        /* =====================================================
-           LOGO
-        ===================================================== */
+        /* LOGO */
 
         .logo-box {
             flex: 1;
-
             background: var(--principal);
             border: none;
-
             flex-direction: row;
             justify-content: center;
             gap: 15px;
@@ -292,9 +223,7 @@
             font-weight: 800;
         }
 
-        /* =====================================================
-           ANIMAÇÃO
-        ===================================================== */
+        /* ANIMAÇÃO */
 
         @keyframes flash {
             0% {
@@ -305,8 +234,8 @@
             30% {
                 transform: scale(1.025);
                 box-shadow:
-                    0 0 0 8px rgba(104, 14, 14, .12),
-                    0 18px 45px rgba(104, 14, 14, .25);
+                    0 0 0 8px rgba(104,14,14,.12),
+                    0 18px 45px rgba(104,14,14,.25);
             }
 
             60% {
@@ -323,9 +252,7 @@
             animation: flash .7s ease 3;
         }
 
-        /* =====================================================
-           ERRO
-        ===================================================== */
+        /* ERRO */
 
         .erro-tv {
             color: #B42318;
@@ -333,9 +260,7 @@
             font-weight: 700;
         }
 
-        /* =====================================================
-           RESPONSIVO
-        ===================================================== */
+        /* RESPONSIVIDADE */
 
         @media (max-width: 800px) {
             body {
@@ -401,16 +326,14 @@
 
 <div class="tv-container">
 
-    <!-- ===================================================
-         PAINEL ESQUERDO
-    ==================================================== -->
+    <!-- PAINEL ESQUERDO -->
 
     <div class="left-panel">
 
         <div class="box local-box">
 
             <div class="box-title" id="local-tipo">
-                CONSULTÓRIO
+                LOCAL DA CHAMADA
             </div>
 
             <div class="local-number" id="local-numero">
@@ -435,30 +358,28 @@
 
     </div>
 
-    <!-- ===================================================
-         PAINEL DIREITO
-    ==================================================== -->
+    <!-- PAINEL DIREITO -->
 
     <div class="right-panel">
 
         <div class="box patient-box">
 
-            <div class="box-title">
-                Paciente aguardando atendimento
+            <div class="box-title" id="call-title">
+                AGUARDANDO CHAMADA
             </div>
 
             <div
                 class="patient-name waiting"
                 id="patient-name"
             >
-                AGUARDANDO PACIENTE...
+                NENHUMA CHAMADA ATIVA
             </div>
 
             <div
                 class="patient-status"
                 id="patient-status"
             >
-                A fila será atualizada automaticamente.
+                Aguarde a próxima chamada.
             </div>
 
         </div>
@@ -499,6 +420,9 @@ const elementoPaciente =
 const elementoStatus =
     document.getElementById("patient-status");
 
+const elementoTitulo =
+    document.getElementById("call-title");
+
 const elementoLocal =
     document.getElementById("local-tipo");
 
@@ -512,25 +436,31 @@ const caixaPaciente =
     document.querySelector(".patient-box");
 
 // =====================================================
-// NORMALIZAR RESPOSTA DA API
+// IDENTIFICAR TIPO DE CHAMADA
 // =====================================================
 
-function obterListaTriagens(dados) {
+function identificarTipo(localTipo) {
 
-    if (Array.isArray(dados)) {
-        return dados;
+    const tipo = String(localTipo || "")
+        .trim()
+        .toUpperCase();
+
+    if (
+        tipo.includes("TRIAGEM") ||
+        tipo.includes("ENFERMAGEM")
+    ) {
+        return {
+            titulo: "CHAMADA PARA TRIAGEM",
+            local: "SALA DE TRIAGEM",
+            status: "A triagem está chamando o paciente."
+        };
     }
 
-    if (dados && Array.isArray(dados.triagens)) {
-        return dados.triagens;
-    }
-
-    if (dados && Array.isArray(dados.pacientes)) {
-        return dados.pacientes;
-    }
-
-    return [];
-
+    return {
+        titulo: "CHAMADA MÉDICA",
+        local: "CONSULTÓRIO",
+        status: "O médico está chamando o paciente."
+    };
 }
 
 // =====================================================
@@ -553,14 +483,16 @@ function atualizarHistorico(historico) {
         return;
     }
 
-    historico.slice(0, 5).forEach(function (item) {
+    // Mostra as cinco chamadas mais recentes.
+    historico.slice(-5).reverse().forEach(function(item) {
 
         const li = document.createElement("li");
 
+        const tipo = identificarTipo(item.localTipo);
+
         li.textContent =
-            `${item.localTipo || "CONSULTÓRIO"} ` +
-            `${item.localNumero || ""} - ` +
-            `${item.paciente || ""}`;
+            `${tipo.local} ${item.localNumero || ""} - ` +
+            `${item.paciente || "Paciente"}`;
 
         elementoHistorico.appendChild(li);
 
@@ -569,31 +501,35 @@ function atualizarHistorico(historico) {
 }
 
 // =====================================================
-// EXIBIR PACIENTE
+// EXIBIR CHAMADA
 // =====================================================
 
-function exibirPaciente(paciente) {
+function exibirChamada(chamada) {
 
-    const nome =
-        paciente.nome ||
-        paciente.paciente ||
-        paciente.pacienteNome ||
-        "Paciente aguardando";
+    if (!chamada || !chamada.paciente) {
+        exibirSemChamada();
+        return;
+    }
+
+    const tipo = identificarTipo(chamada.localTipo);
+
+    const nome = chamada.paciente;
 
     const identificador =
-        paciente.id ||
-        paciente.pacienteId ||
-        paciente.cpf ||
-        nome;
+        chamada.id ||
+        `${chamada.localTipo}-${chamada.localNumero}-${nome}`;
+
+    elementoTitulo.textContent = tipo.titulo;
 
     elementoPaciente.textContent = nome;
     elementoPaciente.classList.remove("waiting");
 
-    elementoStatus.textContent =
-        "Aguardando atendimento médico";
+    elementoStatus.textContent = tipo.status;
 
-    elementoLocal.textContent = "CONSULTÓRIO";
-    elementoNumero.textContent = "01";
+    elementoLocal.textContent = tipo.local;
+
+    elementoNumero.textContent =
+        chamada.localNumero || "--";
 
     if (identificador !== ultimoId) {
 
@@ -604,30 +540,33 @@ function exibirPaciente(paciente) {
         void caixaPaciente.offsetWidth;
 
         caixaPaciente.classList.add("flash");
-
     }
 
 }
 
 // =====================================================
-// EXIBIR FILA VAZIA
+// SEM CHAMADA ATIVA
 // =====================================================
 
-function exibirFilaVazia() {
+function exibirSemChamada() {
+
+    elementoTitulo.textContent =
+        "AGUARDANDO CHAMADA";
 
     elementoPaciente.textContent =
-        "AGUARDANDO PACIENTE...";
+        "NENHUMA CHAMADA ATIVA";
 
     elementoPaciente.classList.add("waiting");
 
     elementoStatus.textContent =
-        "Não há pacientes aguardando atendimento.";
+        "Aguarde a próxima chamada.";
 
-    elementoLocal.textContent = "CONSULTÓRIO";
+    elementoLocal.textContent =
+        "LOCAL DA CHAMADA";
+
     elementoNumero.textContent = "--";
 
     ultimoId = null;
-
 }
 
 // =====================================================
@@ -642,75 +581,37 @@ async function atualizar() {
 
     try {
 
-        const [respostaTriagens, respostaChamadas] =
-            await Promise.all([
+        const resposta = await fetch(
+            `${API_URL}/tv/chamada`,
+            {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json"
+                },
+                cache: "no-store"
+            }
+        );
 
-                fetch(`${API_URL}/triagens`, {
-                    method: "GET",
-                    headers: {
-                        "Accept": "application/json"
-                    },
-                    cache: "no-store"
-                }),
-
-                fetch(`${API_URL}/tv/chamada`, {
-                    method: "GET",
-                    headers: {
-                        "Accept": "application/json"
-                    },
-                    cache: "no-store"
-                })
-
-            ]);
-
-        if (!respostaTriagens.ok) {
-
+        if (!resposta.ok) {
             throw new Error(
-                `Erro ao consultar triagens: HTTP ${respostaTriagens.status}`
+                `Erro ao consultar chamadas: HTTP ${resposta.status}`
             );
-
         }
 
-        const dadosTriagens =
-            await respostaTriagens.json();
+        const dados = await resposta.json();
 
-        const triagens =
-            obterListaTriagens(dadosTriagens);
+        // A chamada ativa vem do backend.
+        exibirChamada(dados.chamada || null);
 
-        // Mantém somente os pacientes aguardando atendimento médico.
-        const aguardando = triagens.filter(function (item) {
-
-            return String(item.status || "").toLowerCase() ===
-                "aguardando_medico";
-
-        });
-
-        // Exibe o primeiro paciente da fila.
-        if (aguardando.length > 0) {
-
-            exibirPaciente(aguardando[0]);
-
-        } else {
-
-            exibirFilaVazia();
-
-        }
-
-        // Atualiza o histórico, se a rota estiver disponível.
-        if (respostaChamadas.ok) {
-
-            const dadosChamadas =
-                await respostaChamadas.json();
-
-            atualizarHistorico(
-                dadosChamadas.historico || []
-            );
-
-        }
+        // O histórico é atualizado separadamente.
+        atualizarHistorico(dados.historico || []);
 
     } catch (erro) {
 
         console.error("Erro ao atualizar TV:", erro);
+
+        elementoTitulo.textContent =
+            "ERRO DE CONEXÃO";
 
         elementoPaciente.textContent =
             "NÃO FOI POSSÍVEL ATUALIZAR";
@@ -725,7 +626,6 @@ async function atualizar() {
         atualizando = false;
 
     }
-
 }
 
 // =====================================================
@@ -734,7 +634,6 @@ async function atualizar() {
 
 atualizar();
 
-// Atualiza a cada 2 segundos.
 setInterval(atualizar, 2000);
 
 </script>
