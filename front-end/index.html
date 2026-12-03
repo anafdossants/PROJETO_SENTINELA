@@ -55,7 +55,30 @@
             <form id="loginForm">
 
                 <!-- USUÁRIO -->
+                
+                <div class="usuarios-disponiveis">
 
+   
+                    <span>Selecione o usuário:</span>
+
+                    <input type="hidden" id="usuario">
+   
+                    <div class="lista-usuarios">
+                        <button type="button" onclick="selecionarUsuario('atendimento', this)">
+                            Atendimento
+                        </button>
+
+        <button type="button" onclick="selecionarUsuario('triagem', this)">
+            Triagem
+        </button>
+
+        <button type="button" onclick="selecionarUsuario('medico', this)">
+            Médico
+        </button>
+
+    </div>
+
+</div>
          <!-- USUÁRIO -->
 
 <div class="usuarios-disponiveis">
@@ -386,6 +409,18 @@ senhaInput.addEventListener("keydown", function(event) {
             "Usuário preenchido: " + nome;
 
     }
+
+}
+        function selecionarUsuario(nome, botao) {
+
+    usuarioInput.value = nome;
+
+    document.querySelectorAll(".lista-usuarios button")
+        .forEach(b => b.classList.remove("selecionado"));
+
+    botao.classList.add("selecionado");
+
+    mensagem.textContent = "";
 
 }
     </script>
