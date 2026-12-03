@@ -447,7 +447,9 @@ document.addEventListener("keydown", function (event) {
 // =========================================================
 // ENVIAR CHAMADA DO PACIENTE PARA A TV
 // =========================================================
-function chamarPacienteNaTV() {
+    
+async function chamarPacienteNaTV() {
+
     if (!pacienteSelecionado) {
         mostrarMensagem(
             "Selecione um paciente antes de realizar a chamada.",
@@ -455,6 +457,56 @@ function chamarPacienteNaTV() {
         );
         return;
     }
+
+    const botao = document.getElementById("btnChamarTV");
+
+    const chamada = {
+        paciente: pacienteSelecionado.nome || "Paciente",
+        localTipo: "TRIAGEM",
+        localNumero: "01"
+    };
+
+    botao.disabled = true;
+    botao.textContent = "⏳ Enviando chamada...";
+
+    try {
+        const resposta = await fetch(`${API_URL}/tv/chamar`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(chamada)
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            throw new Error(
+                dados.erro || `Erro HTTP ${resposta.status}`
+            );
+        }
+
+        mostrarMensagem(
+            `📺 ${chamada.paciente} chamado para TRIAGEM — SALA 01.`,
+            "sucesso"
+        );
+
+    } catch (erro) {
+        console.error("Erro ao enviar chamada:", erro);
+
+        mostrarMensagem(
+            "❌ Não foi possível enviar a chamada para a TV: " +
+            erro.message,
+            "erro"
+        );
+
+    } finally {
+        botao.disabled = false;
+        botao.textContent = "📺 Chamar paciente na TV";
+    }
+}
+
 
     const chamada = {
         nome: pacienteSelecionado.nome || "Paciente",
