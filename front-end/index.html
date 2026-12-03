@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -23,21 +24,16 @@
 
         <section class="login-card">
 
-            <!-- =================================================
-                 LOGO
-                 ================================================= -->
+            <!-- LOGO -->
 
-    <div class="logo">
-    <img
-        src="img/logo-sentinela.webp.png"
-        alt="Logo Sistema Sentinela"
-    >
-</div>
+            <div class="logo">
+                <img
+                    src="img/logo-sentinela.webp.png"
+                    alt="Logo Sistema Sentinela"
+                >
+            </div>
 
-
-            <!-- =================================================
-                 TÍTULO
-                 ================================================= -->
+            <!-- TÍTULO -->
 
             <h1>
                 Sistema de Gestão Clínica
@@ -47,87 +43,48 @@
                 Acesso ao sistema hospitalar
             </p>
 
-
-            <!-- =================================================
-                 FORMULÁRIO
-                 ================================================= -->
+            <!-- FORMULÁRIO -->
 
             <form id="loginForm">
 
-                <!-- USUÁRIO -->
-                
+                <!-- SELEÇÃO DE USUÁRIO -->
+
                 <div class="usuarios-disponiveis">
 
-   
                     <span>Selecione o usuário:</span>
 
-                    <input type="hidden" id="usuario">
-   
+                    <input
+                        type="hidden"
+                        id="usuario"
+                    >
+
                     <div class="lista-usuarios">
-                        <button type="button" onclick="selecionarUsuario('atendimento', this)">
+
+                        <button
+                            type="button"
+                            onclick="selecionarUsuario('atendimento', this)"
+                        >
                             Atendimento
                         </button>
 
-        <button type="button" onclick="selecionarUsuario('triagem', this)">
-            Triagem
-        </button>
+                        <button
+                            type="button"
+                            onclick="selecionarUsuario('triagem', this)"
+                        >
+                            Triagem
+                        </button>
 
-        <button type="button" onclick="selecionarUsuario('medico', this)">
-            Médico
-        </button>
+                        <button
+                            type="button"
+                            onclick="selecionarUsuario('medico', this)"
+                        >
+                            Médico
+                        </button>
 
-    </div>
+                    </div>
 
-</div>
-         <!-- USUÁRIO -->
+                </div>
 
-<div class="usuarios-disponiveis">
-
-    <span>Selecione o usuário:</span>
-
-    <input type="hidden" id="usuario">
-
-    <div class="lista-usuarios">
-
-        <button type="button" onclick="selecionarUsuario('atendimento', this)">
-            Atendimento
-        </button>
-
-        <button type="button" onclick="selecionarUsuario('triagem', this)">
-            Triagem
-        </button>
-
-        <button type="button" onclick="selecionarUsuario('medico', this)">
-            Médico
-        </button>
-
-    </div>
-
-</div>
-
-<!-- USUÁRIOS DISPONÍVEIS -->
-
-<div class="usuarios-disponiveis">
-
-    <span>Usuários cadastrados:</span>
-
-    <div class="lista-usuarios">
-
-        <button type="button" onclick="copiarUsuario('atendimento')">
-            Atendimento
-        </button>
-
-        <button type="button" onclick="copiarUsuario('triagem')">
-            Triagem
-        </button>
-
-        <button type="button" onclick="copiarUsuario('medico')">
-            Médico
-        </button>
-
-    </div>
-
-</div>
                 <!-- SENHA -->
 
                 <div class="campo">
@@ -145,8 +102,7 @@
 
                 </div>
 
-
-                <!-- BOTÃO -->
+                <!-- BOTÃO ENTRAR -->
 
                 <button
                     type="submit"
@@ -157,10 +113,7 @@
 
             </form>
 
-
-            <!-- =================================================
-                 MENSAGEM
-                 ================================================= -->
+            <!-- MENSAGEM -->
 
             <div id="mensagem"></div>
 
@@ -168,10 +121,7 @@
 
     </main>
 
-
-    <!-- =========================================================
-         LOGIN
-         ========================================================= -->
+    <!-- LOGIN -->
 
     <script>
 
@@ -191,6 +141,36 @@
             document.getElementById("btnEntrar");
 
 
+        /* =================================================
+           SELEÇÃO DE USUÁRIO
+           ================================================= */
+
+        function selecionarUsuario(nome, botaoSelecionado) {
+
+            usuarioInput.value = nome;
+
+            document.querySelectorAll(
+                ".lista-usuarios button"
+            ).forEach(botao => {
+
+                botao.classList.remove("selecionado");
+
+            });
+
+            botaoSelecionado.classList.add("selecionado");
+
+            mensagem.textContent = "";
+            mensagem.className = "";
+
+            senhaInput.focus();
+
+        }
+
+
+        /* =================================================
+           ENVIO DO FORMULÁRIO
+           ================================================= */
+
         formulario.addEventListener(
             "submit",
             function (event) {
@@ -203,6 +183,10 @@
         );
 
 
+        /* =================================================
+           FUNÇÃO DE LOGIN
+           ================================================= */
+
         async function login() {
 
             const usuario =
@@ -213,24 +197,35 @@
 
 
             mensagem.textContent = "";
+            mensagem.className = "";
 
 
-            /* ===============================================
-               VALIDAÇÃO
-               =============================================== */
+            /* VALIDAÇÃO */
 
-            if (!usuario || !senha) {
+            if (!usuario) {
 
                 mensagem.textContent =
-                    "Informe usuário e senha.";
+                    "Selecione um usuário.";
+
+                mensagem.className = "erro";
+
+                return;
+            }
+
+            if (!senha) {
+
+                mensagem.textContent =
+                    "Informe sua senha.";
+
+                mensagem.className = "erro";
+
+                senhaInput.focus();
 
                 return;
             }
 
 
-            /* ===============================================
-               ESTADO DO BOTÃO
-               =============================================== */
+            /* ESTADO DO BOTÃO */
 
             botao.disabled = true;
 
@@ -240,38 +235,32 @@
 
             try {
 
-                /* ===========================================
-                   ENVIA PARA O SERVIDOR
-                   =========================================== */
+                /* ENVIO AO SERVIDOR */
 
-                const response =
-                    await fetch("/login", {
+                const response = await fetch("/login", {
 
-                        method: "POST",
+                    method: "POST",
 
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
 
-                        body: JSON.stringify({
+                    body: JSON.stringify({
 
-                            usuario: usuario,
+                        usuario: usuario,
 
-                            senha: senha
+                        senha: senha
 
-                        })
+                    })
 
-                    });
+                });
 
 
                 const data =
                     await response.json();
 
 
-                /* ===========================================
-                   ERRO
-                   =========================================== */
+                /* VERIFICAÇÃO DE ERRO */
 
                 if (!response.ok) {
 
@@ -283,18 +272,14 @@
                 }
 
 
-                /* ===========================================
-                   TIPO DE USUÁRIO
-                   =========================================== */
+                /* TIPO DE USUÁRIO */
 
                 const tipo =
                     data.usuario &&
                     data.usuario.tipo;
 
 
-                /* ===========================================
-                   TRIAGEM
-                   =========================================== */
+                /* REDIRECIONAMENTO */
 
                 if (tipo === "triagem") {
 
@@ -302,12 +287,8 @@
                         "triagem.html";
 
                     return;
+
                 }
-
-
-                /* ===========================================
-                   MÉDICO
-                   =========================================== */
 
                 if (tipo === "medico") {
 
@@ -315,12 +296,8 @@
                         "medico.html";
 
                     return;
+
                 }
-
-
-                /* ===========================================
-                   ATENDIMENTO
-                   =========================================== */
 
                 if (tipo === "atendimento") {
 
@@ -328,19 +305,19 @@
                         "atendimento.html";
 
                     return;
+
                 }
 
 
-                /* ===========================================
-                   TIPO NÃO RECONHECIDO
-                   =========================================== */
+                /* TIPO NÃO RECONHECIDO */
 
                 mensagem.textContent =
                     "Tipo de usuário não reconhecido.";
 
-            }
+                mensagem.className = "erro";
 
-            catch (error) {
+
+            } catch (error) {
 
                 console.error(error);
 
@@ -348,9 +325,10 @@
                     error.message ||
                     "Não foi possível realizar o login.";
 
-            }
+                mensagem.className = "erro";
 
-            finally {
+
+            } finally {
 
                 botao.disabled = false;
 
@@ -361,68 +339,26 @@
 
         }
 
-        
-/* =================================================
-   NAVEGAÇÃO AUTOMÁTICA PELO TECLADO
-   ================================================= */
 
-// Usuário: Enter ou seta para baixo vai para Senha
-usuarioInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter" || event.key === "ArrowDown") {
-        event.preventDefault();
-        senhaInput.focus();
-    }
-});
+        /* =================================================
+           NAVEGAÇÃO PELO TECLADO
+           ================================================= */
 
-// Senha: Enter aciona o botão Entrar
-senhaInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        formulario.requestSubmit();
-    }
-});
+        senhaInput.addEventListener(
+            "keydown",
+            function (event) {
 
-// Seta para cima volta para Usuário
-senhaInput.addEventListener("keydown", function(event) {
-    if (event.key === "ArrowUp") {
-        event.preventDefault();
-        usuarioInput.focus();
-    }
-});
+                if (event.key === "Enter") {
 
-        async function copiarUsuario(nome) {
+                    event.preventDefault();
 
-    try {
+                    formulario.requestSubmit();
 
-        await navigator.clipboard.writeText(nome);
+                }
 
-        usuarioInput.value = nome;
+            }
+        );
 
-        mensagem.textContent =
-            "Usuário " + nome + " selecionado.";
-
-    } catch (error) {
-
-        usuarioInput.value = nome;
-
-        mensagem.textContent =
-            "Usuário preenchido: " + nome;
-
-    }
-
-}
-        function selecionarUsuario(nome, botao) {
-
-    usuarioInput.value = nome;
-
-    document.querySelectorAll(".lista-usuarios button")
-        .forEach(b => b.classList.remove("selecionado"));
-
-    botao.classList.add("selecionado");
-
-    mensagem.textContent = "";
-
-}
     </script>
 
 </body>
