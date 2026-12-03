@@ -6,7 +6,6 @@ const cors = require("cors");
 const OpenAI = require("openai");
 
 const app = express();
-
 const PORT = process.env.PORT || 3000;
 
 const openai = process.env.OPENAI_API_KEY
@@ -39,7 +38,6 @@ const DB_FILE = path.join(BACKEND_DIR, "db.json");
 console.log("==========================================");
 console.log("      SENTINELA - SISTEMA HOSPITALAR");
 console.log("==========================================");
-
 console.log("Backend:", BACKEND_DIR);
 console.log("Front-end:", FRONTEND_DIR);
 console.log("CSS:", CSS_DIR);
@@ -221,11 +219,17 @@ function classificarRisco(sintoma, temperatura) {
         "falta de ar moderada"
     ];
 
-    if (temp >= 39 || sintomasVermelhos.includes(sintomaNormalizado)) {
+    if (
+        temp >= 39 ||
+        sintomasVermelhos.includes(sintomaNormalizado)
+    ) {
         return "vermelho";
     }
 
-    if (temp >= 38 || sintomasAmarelos.includes(sintomaNormalizado)) {
+    if (
+        temp >= 38 ||
+        sintomasAmarelos.includes(sintomaNormalizado)
+    ) {
         return "amarelo";
     }
 
@@ -250,7 +254,6 @@ async function analisarRiscoComIA({
 
         instructions: `
 Você é um assistente de apoio à triagem hospitalar.
-
 Analise apenas os dados fornecidos.
 Não invente informações nem faça diagnósticos definitivos.
 Não considere dados ausentes como prova de baixo risco.
@@ -393,6 +396,7 @@ app.post("/atendimento", (req, res) => {
         };
 
         db.pacientes.push(paciente);
+
         writeDB(db);
 
         return res.status(201).json({
@@ -417,6 +421,7 @@ app.post("/atendimento", (req, res) => {
 app.get("/pacientes", (req, res) => {
     try {
         const db = readDB();
+
         return res.json(db.pacientes);
 
     } catch (erro) {
@@ -460,7 +465,6 @@ app.post("/triagem", (req, res) => {
         const db = readDB();
 
         const pacienteId = req.body.pacienteId;
-
         const sintoma = String(req.body.sintoma || "").trim();
         const temperatura = Number(req.body.temperatura);
         const alergia = String(req.body.alergia || "").trim();
@@ -551,6 +555,7 @@ app.post("/triagem", (req, res) => {
 app.get("/triagens", (req, res) => {
     try {
         const db = readDB();
+
         return res.json(db.triagens);
 
     } catch (erro) {
@@ -599,60 +604,8 @@ app.post("/tv/chamar", (req, res) => {
 
         if (!paciente) {
             return res.status(400).json({
-                erro: "Nome do paciente é obrigatório."
-            });
-        }
-
-        const chamada = {
-            id: Date.now().toString(),
-            localTipo,
-            localNumero,
-            paciente,
-            hora: new Date().toLocaleTimeString("pt-BR", {
-                hour: "2-digit",
-                minute: "2-digit"
-            }),
-            createdAt: new Date().toISOString()
-        };
-
-        db.tv_chamada = chamada;
-        db.tv_historico.unshift(chamada);
-        db.tv_historico = db.tv_historico.slice(0, 5);
-
-        writeDB(db);
-
-        return res.json({
-            sucesso: true,
-            chamada
-        });
-
-    } catch (erro) {
-        console.error("Erro na TV:", erro);
-
-        return res.status(500).json({
-            erro: "Erro ao chamar paciente na TV."
-        });
-    }
-});
-
-
-
-// ======================================================
-// TV - CHAMAR PACIENTE
-// ======================================================
-
-app.post("/tv/chamar", (req, res) => {
-    try {
-        const db = readDB();
-
-        const paciente = String(req.body.paciente || "").trim();
-        const localTipo = String(req.body.localTipo || "GUICHÊ").trim();
-        const localNumero = String(req.body.localNumero || "01").trim();
-
-        if (!paciente) {
-            return res.status(400).json({
                 sucesso: false,
-                erro: "Nome do paciente obrigatório."
+                erro: "Nome do paciente é obrigatório."
             });
         }
 
@@ -675,7 +628,7 @@ app.post("/tv/chamar", (req, res) => {
 
         writeDB(db);
 
-        res.json({
+        return res.json({
             sucesso: true,
             chamada,
             historico: db.tv_historico
@@ -684,13 +637,12 @@ app.post("/tv/chamar", (req, res) => {
     } catch (erro) {
         console.error("Erro ao chamar paciente:", erro);
 
-        res.status(500).json({
+        return res.status(500).json({
             sucesso: false,
             erro: "Erro ao realizar chamada."
         });
     }
 });
-
 
 // ======================================================
 // TV - CONSULTAR CHAMADA
@@ -702,18 +654,19 @@ app.get("/tv/chamada", (req, res) => {
 
         res.set("Cache-Control", "no-store");
 
-        res.json({
+        return res.json({
             chamada: db.tv_chamada,
             historico: db.tv_historico || []
         });
 
     } catch (erro) {
-        res.status(500).json({
+        console.error("Erro ao consultar chamadas:", erro);
+
+        return res.status(500).json({
             erro: "Erro ao consultar chamadas."
         });
     }
 });
-
 
 // ======================================================
 // TV - LIMPAR CHAMADA
@@ -727,17 +680,18 @@ app.post("/tv/limpar", (req, res) => {
 
         writeDB(db);
 
-        res.json({
+        return res.json({
             sucesso: true
         });
 
     } catch (erro) {
-        res.status(500).json({
+        console.error("Erro ao limpar chamada:", erro);
+
+        return res.status(500).json({
             erro: "Erro ao limpar chamada."
         });
     }
 });
-
 
 // ======================================================
 // LISTA DE MEDICAÇÕES
@@ -748,6 +702,7 @@ app.get("/lista-medicacoes", (req, res) => {
 });
 
 // Compatibilidade com páginas que usam /medicacoes
+
 app.get("/medicacoes", (req, res) => {
     return res.json(listaMedicacoes());
 });
@@ -826,6 +781,7 @@ app.post("/consulta", (req, res) => {
 app.get("/consultas", (req, res) => {
     try {
         const db = readDB();
+
         return res.json(db.consultas);
 
     } catch (erro) {
