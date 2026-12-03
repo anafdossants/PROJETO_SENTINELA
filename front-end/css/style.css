@@ -1347,3 +1347,62 @@ label {
 
     box-shadow: 0 12px 25px rgba(63,7,7,.40);
 }
+
+
+/* =========================================================
+   SISTEMA SENTINELA — AJUSTES FINAIS
+   ========================================================= */
+
+/* BOTÃO ALTA MÉDICA */
+
+.btn-alta {
+    background: linear-gradient(
+        135deg,
+        #861818,
+        #680E0E
+    );
+
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,.16);
+    border-left: 4px solid #D35B5B;
+
+    box-shadow: 0 8px 20px rgba(63,7,7,.30);
+
+    transition: all .2s ease;
+}
+
+.btn-alta:hover {
+    background: linear-gradient(
+        135deg,
+        #A93838,
+        #861818
+    );
+
+    color: #FFFFFF;
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 25px rgba(63,7,7,.40);
+}
+
+/* DESTAQUE DOS CAMPOS AO NAVEGAR PELO TECLADO */
+
+.login-card input:focus {
+    outline: none;
+    border: 2px solid #A93838;
+
+    box-shadow:
+        0 0 0 4px rgba(169,56,56,.18);
+}
+
+/* DESTAQUE DO BOTÃO */
+
+.login-card button:focus-visible {
+    outline: 3px solid #D35B5B;
+    outline-offset: 4px;
+}
+
+/* TRANSIÇÃO DOS CAMPOS */
+
+.login-card input {
+    transition: all .2s ease;
+}
